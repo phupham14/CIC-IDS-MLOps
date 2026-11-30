@@ -1,0 +1,10153 @@
+{
+ "scenario": "s1_new_attacks",
+ "source_model": {
+  "name": "cic-ids-binary",
+  "version": "1",
+  "model_type": "xgb"
+ },
+ "sim_registry": "cic-ids-binary-sim",
+ "params": {
+  "n_estimators": 600,
+  "learning_rate": 0.2,
+  "max_depth": 4,
+  "min_child_weight": 5,
+  "subsample": 0.7,
+  "colsample_bytree": 1.0,
+  "reg_lambda": 10.0,
+  "early_stopping_rounds": 30
+ },
+ "config": {
+  "retrain_sim": {
+   "scenario": "s1_new_attacks",
+   "registry_name": "cic-ids-binary-sim",
+   "experiment": "cic-ids-retrain-sim",
+   "model": "xgb",
+   "stream_val_frac": 0.1,
+   "min_batches_between": 5
+  },
+  "retrain": {
+   "min_support": 30,
+   "min_class_recall": 0.5,
+   "max_recall_drop": 0.1
+  },
+  "labels": {
+   "delay_batches": 1
+  },
+  "stream": {
+   "holdout_frac": 0.2,
+   "holdout_file": "production_holdout.parquet",
+   "batch_size": 20000
+  }
+ },
+ "retrains": [
+  {
+   "accepted": false,
+   "version": "2",
+   "threshold": 0.9760425090789795,
+   "targets": [
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 2.1456672005801884e-06,
+     "champion": 1.1801169603191037e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 2.1456672005801884e-06,
+     "champion": 1.1801169603191037e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.999980170994063,
+     "champion": 0.999788125058198
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.998985491859606,
+     "champion": 0.9994592019747863
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 0.9942196531791907,
+     "champion": 0.9942196531791907
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9986269466073415,
+     "champion": 0.9987312291434928
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.7588294651866802,
+     "champion": 0.9455095862764884
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 0.9997873471557682,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": true,
+     "challenger": 0.04411764705882353,
+     "champion": 0.0
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.04411764705882353,
+     "champion": 0.0
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 42.83809999469668,
+     "champion": 30.41869995649904
+    }
+   ],
+   "train_rows": 3643680,
+   "stream_rows": 200000,
+   "seconds": 181.7,
+   "step": 10,
+   "labeled_batch": 9,
+   "day": "2018-02-22",
+   "reasons": [
+    "recall[Web Attack] = 0.000 < 0.5 (36 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "1"
+  },
+  {
+   "accepted": true,
+   "version": "3",
+   "threshold": 0.9289463758468628,
+   "targets": [
+    "Web Attack"
+   ],
+   "failed_checks": [],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 1.1801169603191037e-05,
+     "champion": 1.1801169603191037e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 1.1801169603191037e-05,
+     "champion": 1.1801169603191037e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9999439565806595,
+     "champion": 0.999788125058198
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9994487426152698,
+     "champion": 0.9994592019747863
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 0.9942196531791907,
+     "champion": 0.9942196531791907
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9987486095661846,
+     "champion": 0.9987312291434928
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": true,
+     "challenger": 0.9323915237134208,
+     "champion": 0.9455095862764884
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": true,
+     "challenger": 0.11764705882352941,
+     "champion": 0.0
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.11764705882352941,
+     "champion": 0.0
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 37.306099955458194,
+     "champion": 29.56110000377521
+    }
+   ],
+   "train_rows": 3733680,
+   "stream_rows": 300000,
+   "seconds": 224.6,
+   "step": 15,
+   "labeled_batch": 14,
+   "day": "2018-02-22",
+   "reasons": [
+    "recall[Web Attack] = 0.019 < 0.5 (158 mẫu)",
+    "recall tổng thể = 0.019 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "1"
+  },
+  {
+   "accepted": true,
+   "version": "4",
+   "threshold": 0.5545382499694824,
+   "targets": [
+    "Web Attack"
+   ],
+   "failed_checks": [],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 1.6092504004351415e-05,
+     "champion": 1.1801169603191037e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 1.6092504004351415e-05,
+     "champion": 1.1801169603191037e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9999490794324833,
+     "champion": 0.9999439565806595
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9997885010537482,
+     "champion": 0.9994487426152698
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 0.9942196531791907
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9999826195773082,
+     "champion": 0.9987486095661846
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": true,
+     "challenger": 0.9465186680121089,
+     "champion": 0.9323915237134208
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": true,
+     "challenger": 0.8235294117647058,
+     "champion": 0.11764705882352941
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.8235294117647058,
+     "champion": 0.11764705882352941
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 28.75210001366213,
+     "champion": 37.0890999911353
+    }
+   ],
+   "train_rows": 4003680,
+   "stream_rows": 600000,
+   "seconds": 238.4,
+   "step": 30,
+   "labeled_batch": 29,
+   "day": "2018-02-22",
+   "reasons": [
+    "recall[Web Attack] = 0.170 < 0.5 (47 mẫu)",
+    "recall tổng thể = 0.170 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "3"
+  },
+  {
+   "accepted": true,
+   "version": "5",
+   "threshold": 0.8915261030197144,
+   "targets": [
+    "Web Attack"
+   ],
+   "failed_checks": [],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 9.121965236190485e-06,
+     "champion": 1.5507340901523823e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 9.121965236190485e-06,
+     "champion": 1.5507340901523823e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9999465584574386,
+     "champion": 0.9999091067455659
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9997353945426861,
+     "champion": 0.999722560169193
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9999652391546162,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": true,
+     "challenger": 0.9455095862764884,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 0.9996810207336523,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": true,
+     "challenger": 0.8034682080924855,
+     "champion": 0.7861271676300579
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.8034682080924855,
+     "champion": 0.7861271676300579
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 15.369499975349754,
+     "champion": 30.643599980976433
+    }
+   ],
+   "train_rows": 4242696,
+   "stream_rows": 865573,
+   "seconds": 205.2,
+   "step": 43,
+   "labeled_batch": 42,
+   "day": "2018-02-23",
+   "reasons": [
+    "recall[Web Attack] = 0.477 < 0.5 (44 mẫu)",
+    "recall tổng thể = 0.477 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "4"
+  },
+  {
+   "accepted": true,
+   "version": "6",
+   "threshold": 0.5638361573219299,
+   "targets": [
+    "Web Attack"
+   ],
+   "failed_checks": [],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 2.371710961409526e-05,
+     "champion": 9.121965236190485e-06
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 2.371710961409526e-05,
+     "champion": 9.121965236190485e-06
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9999771973760985,
+     "champion": 0.9999465584574386
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9997200113947778,
+     "champion": 0.9997353945426861
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9999826195773082,
+     "champion": 0.9999652391546162
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": true,
+     "challenger": 0.9465186680121089,
+     "champion": 0.9455095862764884
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 0.9996810207336523
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": true,
+     "challenger": 0.8323699421965318,
+     "champion": 0.8034682080924855
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.8323699421965318,
+     "champion": 0.8034682080924855
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 28.090899984817952,
+     "champion": 31.162200029939413
+    }
+   ],
+   "train_rows": 4332696,
+   "stream_rows": 965573,
+   "seconds": 214.2,
+   "step": 48,
+   "labeled_batch": 47,
+   "day": "2018-02-23",
+   "reasons": [
+    "recall tổng thể = 0.555 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "5"
+  },
+  {
+   "accepted": false,
+   "version": "7",
+   "threshold": 0.998577356338501,
+   "targets": [
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "macro_f1",
+    "recall[DDoS attack-LOIC-UDP]",
+    "recall[DoS attacks-Hulk]",
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]",
+    "target_gain"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 0.0,
+     "champion": 2.8841692192978066e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 0.0,
+     "champion": 2.8841692192978066e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9539382262057802,
+     "champion": 0.9252960945327846
+    },
+    {
+     "check": "macro_f1",
+     "passed": false,
+     "challenger": 0.9633390836471862,
+     "champion": 0.9701325323726084
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 0.9862214623353113,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": false,
+     "challenger": 0.4277456647398844,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9811770022246941,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 0.9864766964501328,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": false,
+     "challenger": 0.9788567493112947,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.3249243188698285,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.000732660371214588,
+     "champion": 0.006268316509280365
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 0.9982987772461457,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.0,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": false,
+     "challenger": 0.000732660371214588,
+     "champion": 0.006268316509280365
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 20.77210001880303,
+     "champion": 25.852799997664988
+    }
+   ],
+   "train_rows": 4797989,
+   "stream_rows": 1482566,
+   "seconds": 418.7,
+   "step": 74,
+   "labeled_batch": 73,
+   "day": "2018-02-28",
+   "reasons": [
+    "recall[Infiltration] = 0.008 < 0.5 (8030 mẫu)",
+    "recall tổng thể = 0.018 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "8",
+   "threshold": 0.9137114882469177,
+   "targets": [
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]",
+    "target_gain",
+    "latency_ms_1000rows"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 3.562797270897291e-05,
+     "champion": 2.8841692192978066e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 3.562797270897291e-05,
+     "champion": 2.8841692192978066e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9532403802200521,
+     "champion": 0.9252960945327846
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9691513536734833,
+     "champion": 0.9701325323726084
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9998783370411568,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.7305751765893037,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.0011396939107782482,
+     "champion": 0.006268316509280365
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.2947976878612717,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": false,
+     "challenger": 0.0011396939107782482,
+     "champion": 0.006268316509280365
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": false,
+     "challenger": 61.67039996944368,
+     "champion": 28.200200002174824
+    }
+   ],
+   "train_rows": 4887989,
+   "stream_rows": 1582566,
+   "seconds": 608.9,
+   "step": 79,
+   "labeled_batch": 78,
+   "day": "2018-02-28",
+   "reasons": [
+    "recall[Infiltration] = 0.004 < 0.5 (31130 mẫu)",
+    "recall tổng thể = 0.004 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "9",
+   "threshold": 0.9020804166793823,
+   "targets": [
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]",
+    "target_gain"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 3.0538262321976774e-05,
+     "champion": 2.8841692192978066e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 3.0538262321976774e-05,
+     "champion": 2.8841692192978066e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9545693885533496,
+     "champion": 0.9252960945327846
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9693181877837638,
+     "champion": 0.9701325323726084
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 0.9942196531791907,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9999130978865406,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.7709384460141272,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.00016281341582546403,
+     "champion": 0.006268316509280365
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.5202312138728323,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": false,
+     "challenger": 0.00016281341582546403,
+     "champion": 0.006268316509280365
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 24.992600025143474,
+     "champion": 18.59700004570186
+    }
+   ],
+   "train_rows": 4977989,
+   "stream_rows": 1682566,
+   "seconds": 605.5,
+   "step": 84,
+   "labeled_batch": 83,
+   "day": "2018-02-28",
+   "reasons": [
+    "recall[Infiltration] = 0.007 < 0.5 (9977 mẫu)",
+    "recall tổng thể = 0.007 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "10",
+   "threshold": 0.8667351603507996,
+   "targets": [
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]",
+    "target_gain"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 9.119852110506316e-05,
+     "champion": 3.122111533326487e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 9.119852110506316e-05,
+     "champion": 3.122111533326487e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9089833931138743,
+     "champion": 0.8486190563476981
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9362457789409948,
+     "champion": 0.9368635751309622
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 0.9998994267323745,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9999478587319244,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.8446014127144299,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.007463757714941868,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.3468208092485549,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": false,
+     "challenger": 0.007463757714941868,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 22.629000013694167,
+     "champion": 15.405900019686669
+    }
+   ],
+   "train_rows": 5067551,
+   "stream_rows": 1782080,
+   "seconds": 673.6,
+   "step": 89,
+   "labeled_batch": 88,
+   "day": "2018-03-01",
+   "reasons": [
+    "recall[Infiltration] = 0.012 < 0.5 (22414 mẫu)",
+    "recall tổng thể = 0.012 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "11",
+   "threshold": 0.8610643744468689,
+   "targets": [
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]",
+    "target_gain"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 6.572866385950498e-05,
+     "champion": 3.122111533326487e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 6.572866385950498e-05,
+     "champion": 3.122111533326487e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9086748916924973,
+     "champion": 0.8486190563476981
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9359797776505464,
+     "champion": 0.9368635751309622
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9998783370411568,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.8496468213925328,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.0021888904837089134,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.4393063583815029,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": false,
+     "challenger": 0.0021888904837089134,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 19.46229999884963,
+     "champion": 11.280299979262054
+    }
+   ],
+   "train_rows": 5157551,
+   "stream_rows": 1882080,
+   "seconds": 458.3,
+   "step": 94,
+   "labeled_batch": 93,
+   "day": "2018-03-01",
+   "reasons": [
+    "recall[Infiltration] = 0.008 < 0.5 (22975 mẫu)",
+    "recall tổng thể = 0.008 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "12",
+   "threshold": 0.9146948456764221,
+   "targets": [
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]",
+    "target_gain"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 2.3753586234796778e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 2.3753586234796778e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.8491785575298488,
+     "champion": 0.8017660613140407
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.8836285891991487,
+     "champion": 0.8849313516422574
+    },
+    {
+     "check": "recall[Bot]",
+     "passed": true,
+     "challenger": 0.0,
+     "champion": 0.0
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 0.9942196531791907,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9997566740823137,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.6962663975782039,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.00021530070331563083,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.3815028901734104,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": false,
+     "challenger": 0.00021530070331563083,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 13.530900003388524,
+     "champion": 21.403799997642636
+    }
+   ],
+   "train_rows": 5243448,
+   "stream_rows": 1977522,
+   "seconds": 586.3,
+   "step": 99,
+   "labeled_batch": 98,
+   "day": "2018-03-02",
+   "reasons": [
+    "recall[Infiltration] = 0.010 < 0.5 (16947 mẫu)",
+    "recall tổng thể = 0.010 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "13",
+   "threshold": 0.92707359790802,
+   "targets": [
+    "Bot",
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 2.2268987095121977e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 2.2268987095121977e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9166769864312471,
+     "champion": 0.8017660613140407
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9374130237408733,
+     "champion": 0.8849313516422574
+    },
+    {
+     "check": "target_no_drop[Bot]",
+     "passed": true,
+     "challenger": 0.8321167883211679,
+     "champion": 0.0
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 0.9942196531791907,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9993743047830923,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.686175580221998,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.0001794172527630257,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.30057803468208094,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.8321167883211679,
+     "champion": 0.0
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 63.565900025423616,
+     "champion": 35.687899973709136
+    }
+   ],
+   "train_rows": 5333448,
+   "stream_rows": 2077522,
+   "seconds": 716.2,
+   "step": 104,
+   "labeled_batch": 103,
+   "day": "2018-03-02",
+   "reasons": [
+    "recall[Bot] = 0.000 < 0.5 (2183 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "14",
+   "threshold": 0.9355652928352356,
+   "targets": [
+    "Bot",
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]",
+    "latency_ms_1000rows"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 1.3361392257073187e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 1.3361392257073187e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.911821471889364,
+     "champion": 0.8017660613140407
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9380175944959885,
+     "champion": 0.8849313516422574
+    },
+    {
+     "check": "target_no_drop[Bot]",
+     "passed": true,
+     "challenger": 0.8438786453108243,
+     "champion": 0.0
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 0.9942196531791907,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9980533926585095,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 0.9997585124366095,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.6912209889001009,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.00014353380221042057,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.3872832369942196,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.8438786453108243,
+     "champion": 0.0
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": false,
+     "challenger": 36.151900014374405,
+     "champion": 16.104499984066933
+    }
+   ],
+   "train_rows": 5423448,
+   "stream_rows": 2177522,
+   "seconds": 593.3,
+   "step": 109,
+   "labeled_batch": 108,
+   "day": "2018-03-02",
+   "reasons": [
+    "recall[Bot] = 0.000 < 0.5 (32154 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "15",
+   "threshold": 0.8872588276863098,
+   "targets": [
+    "Bot",
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 3.4888079782357765e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 3.4888079782357765e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9205325715330118,
+     "champion": 0.8017660613140407
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9388635684262767,
+     "champion": 0.8849313516422574
+    },
+    {
+     "check": "target_no_drop[Bot]",
+     "passed": true,
+     "challenger": 0.8462310167087557,
+     "champion": 0.0
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9999130978865406,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 0.9997585124366095,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.8415741675075681,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.00258360843978757,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.5664739884393064,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.8462310167087557,
+     "champion": 0.0
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 23.528299992904067,
+     "champion": 16.504300001543015
+    }
+   ],
+   "train_rows": 5513448,
+   "stream_rows": 2277522,
+   "seconds": 698.0,
+   "step": 114,
+   "labeled_batch": 113,
+   "day": "2018-03-02",
+   "reasons": [
+    "recall[Bot] = 0.000 < 0.5 (28640 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "16",
+   "threshold": 0.8833730220794678,
+   "targets": [
+    "Bot",
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "recall[DoS attacks-Slowloris]",
+    "target_no_drop[Web Attack]"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 3.563037935219517e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 3.563037935219517e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9212650726542688,
+     "champion": 0.8017660613140407
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9391239597587946,
+     "champion": 0.8849313516422574
+    },
+    {
+     "check": "target_no_drop[Bot]",
+     "passed": true,
+     "challenger": 0.8456429238592729,
+     "champion": 0.0
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 0.9942196531791907,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9997740545050056,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": false,
+     "challenger": 0.8486377396569122,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.008217310176546576,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.5491329479768786,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.8456429238592729,
+     "champion": 0.0
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 24.02989997062832,
+     "champion": 13.107199978549033
+    }
+   ],
+   "train_rows": 5603448,
+   "stream_rows": 2377522,
+   "seconds": 629.2,
+   "step": 119,
+   "labeled_batch": 118,
+   "day": "2018-03-02",
+   "reasons": [
+    "recall[Bot] = 0.000 < 0.5 (20296 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  },
+  {
+   "accepted": false,
+   "version": "17",
+   "threshold": 0.8759059906005859,
+   "targets": [
+    "Bot",
+    "Infiltration",
+    "Web Attack"
+   ],
+   "failed_checks": [
+    "target_no_drop[Web Attack]"
+   ],
+   "notes": [
+    "Không xét riêng (ít hơn 30 mẫu): ['DoS attacks-SlowHTTPTest', 'FTP-BruteForce']"
+   ],
+   "checks": [
+    {
+     "check": "fpr",
+     "passed": true,
+     "challenger": 4.824947203943095e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "fpr_increase",
+     "passed": true,
+     "challenger": 4.824947203943095e-05,
+     "champion": 2.820738365382117e-05
+    },
+    {
+     "check": "pr_auc",
+     "passed": true,
+     "challenger": 0.9270190644780291,
+     "champion": 0.8017660613140407
+    },
+    {
+     "check": "macro_f1",
+     "passed": true,
+     "challenger": 0.9392333338621359,
+     "champion": 0.8849313516422574
+    },
+    {
+     "check": "target_no_drop[Bot]",
+     "passed": true,
+     "challenger": 0.8465077662849829,
+     "champion": 0.0
+    },
+    {
+     "check": "recall[DDoS attack-HOIC]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attack-LOIC-UDP]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DDoS attacks-LOIC-HTTP]",
+     "passed": true,
+     "challenger": 0.9995828698553949,
+     "champion": 0.9999826195773082
+    },
+    {
+     "check": "recall[DoS attacks-GoldenEye]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Hulk]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "recall[DoS attacks-Slowloris]",
+     "passed": true,
+     "challenger": 0.929364278506559,
+     "champion": 0.9465186680121089
+    },
+    {
+     "check": "target_no_drop[Infiltration]",
+     "passed": true,
+     "challenger": 0.00789435912157313,
+     "champion": 0.007104923209415817
+    },
+    {
+     "check": "recall[SSH-BruteForce]",
+     "passed": true,
+     "challenger": 1.0,
+     "champion": 1.0
+    },
+    {
+     "check": "target_no_drop[Web Attack]",
+     "passed": false,
+     "challenger": 0.4393063583815029,
+     "champion": 0.8323699421965318
+    },
+    {
+     "check": "target_gain",
+     "passed": true,
+     "challenger": 0.8465077662849829,
+     "champion": 0.0
+    },
+    {
+     "check": "latency_ms_1000rows",
+     "passed": true,
+     "challenger": 21.831099991686642,
+     "champion": 13.58909998089075
+    }
+   ],
+   "train_rows": 5693448,
+   "stream_rows": 2477522,
+   "seconds": 527.6,
+   "step": 124,
+   "labeled_batch": 123,
+   "day": "2018-03-02",
+   "reasons": [
+    "recall[Bot] = 0.000 < 0.5 (22690 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "champion_before": "6"
+  }
+ ],
+ "final_champion": "6",
+ "cumulative_by_label": {
+  "Benign": {
+   "support": 2309733,
+   "with_retrain": 0.0005580731625690069,
+   "without_retrain": 0.0003667090525181915
+  },
+  "Bot": {
+   "support": 115628,
+   "with_retrain": 0.0,
+   "without_retrain": 0.0
+  },
+  "Infiltration": {
+   "support": 111473,
+   "with_retrain": 0.007786638917047177,
+   "without_retrain": 0.005705417455347932
+  },
+  "Web Attack": {
+   "support": 688,
+   "with_retrain": 0.3997093023255814,
+   "without_retrain": 0.011627906976744186
+  }
+ },
+ "recall_by_batch": {
+  "Bot": [
+   [
+    102,
+    0.0,
+    591
+   ],
+   [
+    103,
+    0.0,
+    1592
+   ],
+   [
+    104,
+    0.0,
+    4330
+   ],
+   [
+    105,
+    0.0,
+    5576
+   ],
+   [
+    106,
+    0.0,
+    3723
+   ],
+   [
+    107,
+    0.0,
+    10427
+   ],
+   [
+    108,
+    0.0,
+    8098
+   ],
+   [
+    109,
+    0.0,
+    9050
+   ],
+   [
+    110,
+    0.0,
+    8694
+   ],
+   [
+    111,
+    0.0,
+    3479
+   ],
+   [
+    112,
+    0.0,
+    3794
+   ],
+   [
+    113,
+    0.0,
+    3623
+   ],
+   [
+    114,
+    0.0,
+    3526
+   ],
+   [
+    115,
+    0.0,
+    4422
+   ],
+   [
+    116,
+    0.0,
+    3862
+   ],
+   [
+    117,
+    0.0,
+    4640
+   ],
+   [
+    118,
+    0.0,
+    3846
+   ],
+   [
+    119,
+    0.0,
+    3169
+   ],
+   [
+    120,
+    0.0,
+    3570
+   ],
+   [
+    121,
+    0.0,
+    4123
+   ],
+   [
+    122,
+    0.0,
+    7518
+   ],
+   [
+    123,
+    0.0,
+    4310
+   ],
+   [
+    124,
+    0.0,
+    3624
+   ],
+   [
+    125,
+    0.0,
+    4123
+   ],
+   [
+    126,
+    0.0,
+    1918
+   ]
+  ],
+  "Infiltration": [
+   [
+    73,
+    0.007721046077210461,
+    8030
+   ],
+   [
+    74,
+    0.0054974524001072675,
+    7458
+   ],
+   [
+    75,
+    0.003888213851761847,
+    8230
+   ],
+   [
+    76,
+    0.0,
+    7727
+   ],
+   [
+    77,
+    0.0072585871678548285,
+    7715
+   ],
+   [
+    81,
+    0.00999516363050137,
+    6203
+   ],
+   [
+    82,
+    0.0029146793852676206,
+    3774
+   ],
+   [
+    87,
+    0.0057273768613974796,
+    6111
+   ],
+   [
+    88,
+    0.013923817702263388,
+    16303
+   ],
+   [
+    89,
+    0.014101531023368252,
+    9928
+   ],
+   [
+    93,
+    0.0027592550011496897,
+    13047
+   ],
+   [
+    94,
+    0.010565845585895232,
+    15711
+   ],
+   [
+    95,
+    0.0,
+    1236
+   ]
+  ],
+  "Web Attack": [
+   [
+    9,
+    0.0,
+    36
+   ],
+   [
+    10,
+    0.0,
+    38
+   ],
+   [
+    11,
+    0.0,
+    30
+   ],
+   [
+    12,
+    0.0,
+    30
+   ],
+   [
+    13,
+    0.08823529411764706,
+    34
+   ],
+   [
+    14,
+    0.0,
+    26
+   ],
+   [
+    15,
+    0.0,
+    29
+   ],
+   [
+    16,
+    1.0,
+    6
+   ],
+   [
+    28,
+    0.09090909090909091,
+    22
+   ],
+   [
+    29,
+    0.0,
+    19
+   ],
+   [
+    38,
+    0.0,
+    1
+   ],
+   [
+    41,
+    0.0,
+    1
+   ],
+   [
+    42,
+    0.5,
+    42
+   ],
+   [
+    43,
+    0.5263157894736842,
+    57
+   ],
+   [
+    44,
+    0.5362318840579711,
+    69
+   ],
+   [
+    45,
+    0.5522388059701493,
+    67
+   ],
+   [
+    46,
+    0.5352112676056338,
+    71
+   ],
+   [
+    47,
+    0.6818181818181818,
+    22
+   ],
+   [
+    57,
+    0.9655172413793104,
+    29
+   ],
+   [
+    58,
+    1.0,
+    32
+   ],
+   [
+    59,
+    0.9629629629629629,
+    27
+   ]
+  ]
+ },
+ "seconds": 8952.3,
+ "batches": [
+  {
+   "batch": 0,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 20,
+   "drift_share": 0.2777777777777778,
+   "dataset_drift": false,
+   "score_drift": 0.010401875520588662,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Tot Bwd Pkts",
+     0.3348,
+     0.1
+    ],
+    [
+     "Subflow Bwd Pkts",
+     0.3348,
+     0.1
+    ],
+    [
+     "Subflow Bwd Byts",
+     0.3347,
+     0.1
+    ],
+    [
+     "TotLen Bwd Pkts",
+     0.3347,
+     0.1
+    ],
+    [
+     "Bwd Header Len",
+     0.3335,
+     0.1
+    ]
+   ],
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 1,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.013003946130000908,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8519,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8427,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.845,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8191,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5325,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 0,
+   "labeled_model_version": "1",
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 2,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 10,
+   "drift_share": 0.1388888888888889,
+   "dataset_drift": false,
+   "score_drift": 0.013302689768950207,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8861,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8759,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8778,
+     0.2525
+    ],
+    [
+     "Idle Std",
+     0.299,
+     0.104
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8447,
+     0.2995
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 1,
+   "labeled_model_version": "1",
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 3,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.0070330076687465225,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6231,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6167,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6252,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6083,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4782,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 2,
+   "labeled_model_version": "1",
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 4,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.008957706595714425,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6372,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6301,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.641,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6175,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4554,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 3,
+   "labeled_model_version": "1",
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 5,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.013500608438279809,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.7036,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6942,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6999,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6757,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.489,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 4,
+   "labeled_model_version": "1",
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 6,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.009653580458557276,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8056,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.7959,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7987,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.7798,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5989,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 5,
+   "labeled_model_version": "1",
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 7,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.010165172338782074,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.9929,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.9791,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.972,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.9425,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.6655,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 6,
+   "labeled_model_version": "1",
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 8,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.008730789997856842,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.0866,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.0739,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0632,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     1.034,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.7321,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 7,
+   "labeled_model_version": "1",
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 9,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 36,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.04358358449286786,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.1118,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.0977,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0857,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     1.0558,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.7355,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 8,
+   "labeled_model_version": "1",
+   "retrain_total": 0,
+   "promotion_total": 0
+  },
+  {
+   "batch": 10,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 38,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.010359280178041328,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.0495,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.038,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0261,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     1.0005,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.7256,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19964,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 36,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Web Attack] = 0.000 < 0.5 (36 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 9,
+   "labeled_model_version": "1",
+   "retrain": "rejected",
+   "retrain_total": 1,
+   "promotion_total": 0
+  },
+  {
+   "batch": 11,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 30,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.014476880931419233,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.7888,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.7836,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7777,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.7669,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5996,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19962,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 38,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Web Attack] = 0.000 < 0.5 (38 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 10,
+   "labeled_model_version": "1",
+   "retrain_total": 1,
+   "promotion_total": 0
+  },
+  {
+   "batch": 12,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 30,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.014813066641103035,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8755,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8635,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8575,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8403,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.6401,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19970,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 30,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Web Attack] = 0.000 < 0.5 (68 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 11,
+   "labeled_model_version": "1",
+   "retrain_total": 1,
+   "promotion_total": 0
+  },
+  {
+   "batch": 13,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 34,
+   "alert_rate": 0.00015,
+   "n_drifted": 8,
+   "drift_share": 0.1111111111111111,
+   "dataset_drift": false,
+   "score_drift": 0.044677105579787865,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.7259,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.7195,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7136,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.7042,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5481,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19970,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 30,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Web Attack] = 0.000 < 0.5 (98 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 12,
+   "labeled_model_version": "1",
+   "retrain_total": 1,
+   "promotion_total": 0
+  },
+  {
+   "batch": 14,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 26,
+   "alert_rate": 5e-05,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.03243711813909976,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6803,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6771,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.674,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6698,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5435,
+     0.2949
+    ]
+   ],
+   "recall": 0.08823529411764706,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "f1": 0.16216216216216217,
+   "per_label": {
+    "Benign": {
+     "support": 19966,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 34,
+     "rate": 0.08823529411764706
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.022727272727272728
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Web Attack] = 0.023 < 0.5 (132 mẫu)",
+    "recall tổng thể = 0.023 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 13,
+   "labeled_model_version": "1",
+   "retrain_total": 1,
+   "promotion_total": 0
+  },
+  {
+   "batch": 15,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "1",
+   "n_attack": 29,
+   "alert_rate": 5e-05,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.019113503142704893,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8712,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.863,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8569,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.844,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.6536,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 5.006508460999299e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19974,
+     "rate": 5.006508460999299e-05
+    },
+    "Web Attack": {
+     "support": 26,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.0189873417721519
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Web Attack] = 0.019 < 0.5 (158 mẫu)",
+    "recall tổng thể = 0.019 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 14,
+   "labeled_model_version": "1",
+   "retrain": "accepted",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 16,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 6,
+   "alert_rate": 0.0003,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.062165305524901585,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.9243,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.9182,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.9083,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.895,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.6925,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "fpr": 5.0072605277652595e-05,
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "per_label": {
+    "Benign": {
+     "support": 19971,
+     "rate": 5.0072605277652595e-05
+    },
+    "Web Attack": {
+     "support": 29,
+     "rate": 0.0
+    }
+   },
+   "labeled_batch": 15,
+   "labeled_model_version": "1",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 17,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.009776513548684196,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.9644,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.9697,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.9538,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.944,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.7067,
+     0.2949
+    ]
+   ],
+   "recall": 1.0,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "f1": 1.0,
+   "per_label": {
+    "Benign": {
+     "support": 19994,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 6,
+     "rate": 1.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 16,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 18,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.006620424625664415,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8612,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8656,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8499,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8431,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.6692,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 17,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 19,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.006479907541373265,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6586,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6529,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6519,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6482,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5362,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 18,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 20,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.01371300060323978,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8725,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8651,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8588,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8455,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.6462,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 19,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 21,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.006651099157603479,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6262,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6207,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6192,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6127,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5097,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 20,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 22,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.005895800437223595,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6196,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6144,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6125,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6075,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4833,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 21,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 23,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.004728930820495783,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.652,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6443,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6397,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6272,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4164,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 22,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 24,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.008569792435583146,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6086,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6005,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.5945,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.5829,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.3763,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 23,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 25,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.007188615812556541,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6336,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.626,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6181,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6051,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.3688,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 24,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 26,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.0057581771432626576,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6769,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6694,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6641,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6531,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4515,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 25,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 27,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 8,
+   "drift_share": 0.1111111111111111,
+   "dataset_drift": false,
+   "score_drift": 0.005401282189214108,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.665,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6601,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6563,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6498,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5181,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 26,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 28,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 22,
+   "alert_rate": 0.0001,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.11735508401498167,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.5791,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.5739,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.5751,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.5734,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4692,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 1.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 27,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 29,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 19,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.07439636162814989,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8601,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8506,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8448,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8265,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5734,
+     0.2949
+    ]
+   ],
+   "recall": 0.09090909090909091,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "f1": 0.16666666666666666,
+   "per_label": {
+    "Benign": {
+     "support": 19978,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 22,
+     "rate": 0.09090909090909091
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.2857142857142857
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 28,
+   "labeled_model_version": "3",
+   "retrain_total": 2,
+   "promotion_total": 1
+  },
+  {
+   "batch": 30,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "3",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.006556261978401067,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8166,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8051,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7991,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.7807,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5309,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19981,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 19,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.1702127659574468
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Web Attack] = 0.170 < 0.5 (47 mẫu)",
+    "recall tổng thể = 0.170 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 29,
+   "labeled_model_version": "3",
+   "retrain": "accepted",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 31,
+   "day": "2018-02-22",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.00832519712765367,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8114,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8006,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7935,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.7732,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5023,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "fpr": 0.0,
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "labeled_batch": 30,
+   "labeled_model_version": "3",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 32,
+   "day": "2018-02-22",
+   "rows": 25573,
+   "model_version": "4",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.0064511314239641395,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6294,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.621,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6167,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6032,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.3862,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 31,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 33,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 17,
+   "drift_share": 0.2361111111111111,
+   "dataset_drift": false,
+   "score_drift": 0.0068556643998689895,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Tot Bwd Pkts",
+     0.4973,
+     0.1
+    ],
+    [
+     "Subflow Bwd Pkts",
+     0.4973,
+     0.1
+    ],
+    [
+     "Bwd Header Len",
+     0.4965,
+     0.1
+    ],
+    [
+     "TotLen Bwd Pkts",
+     0.4871,
+     0.1
+    ],
+    [
+     "Subflow Bwd Byts",
+     0.4871,
+     0.1
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 25573,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 32,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 34,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 15,
+   "drift_share": 0.20833333333333334,
+   "dataset_drift": false,
+   "score_drift": 0.005689444899009256,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.575,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.5806,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.5747,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.5754,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4179,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 33,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 35,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 10,
+   "drift_share": 0.1388888888888889,
+   "dataset_drift": false,
+   "score_drift": 0.026270719214643225,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.0235,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.018,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0143,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.981,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.685,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 34,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 36,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.01018768382311946,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.9999,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.9917,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.9926,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.9552,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.6984,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 35,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 37,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.006158372799475998,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.0329,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.0332,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0274,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.9955,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.7087,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 36,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 38,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 1,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.005030825364777966,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.0837,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.0718,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0739,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     1.0353,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.7794,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 37,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 39,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.005775961826555371,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.0214,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.011,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0084,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.9771,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.7266,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19999,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 1,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 38,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 40,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.006495710074768746,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.088,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.0731,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0664,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     1.0367,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.7482,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 39,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 41,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 1,
+   "alert_rate": 5e-05,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.006241862692337416,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.91,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8998,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8908,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8698,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.6432,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 40,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 42,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 42,
+   "alert_rate": 0.00105,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.243397889803033,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.0221,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.0115,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.9753,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.697,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 5.000250012500625e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19999,
+     "rate": 5.000250012500625e-05
+    },
+    "Web Attack": {
+     "support": 1,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.0
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 41,
+   "labeled_model_version": "4",
+   "retrain_total": 3,
+   "promotion_total": 2
+  },
+  {
+   "batch": 43,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "4",
+   "n_attack": 57,
+   "alert_rate": 0.0015,
+   "n_drifted": 14,
+   "drift_share": 0.19444444444444445,
+   "dataset_drift": false,
+   "score_drift": 0.3513184727886527,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8227,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8125,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.811,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8141,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5437,
+     0.2949
+    ]
+   ],
+   "recall": 0.5,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "f1": 0.6666666666666666,
+   "per_label": {
+    "Benign": {
+     "support": 19958,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 42,
+     "rate": 0.5
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.4772727272727273
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Web Attack] = 0.477 < 0.5 (44 mẫu)",
+    "recall tổng thể = 0.477 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 42,
+   "labeled_model_version": "4",
+   "retrain": "accepted",
+   "retrain_total": 4,
+   "promotion_total": 3
+  },
+  {
+   "batch": 44,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "5",
+   "n_attack": 69,
+   "alert_rate": 0.00185,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 1.8993862251790323,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     1.0521,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     1.0409,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     1.0352,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     1.0144,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.7553,
+     0.2949
+    ]
+   ],
+   "recall": 0.5263157894736842,
+   "fpr": 0.0,
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "per_label": {
+    "Benign": {
+     "support": 19943,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 57,
+     "rate": 0.5263157894736842
+    }
+   },
+   "labeled_batch": 43,
+   "labeled_model_version": "4",
+   "retrain_total": 4,
+   "promotion_total": 3
+  },
+  {
+   "batch": 45,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "5",
+   "n_attack": 67,
+   "alert_rate": 0.0019,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 1.9881473195017219,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6066,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6001,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.5983,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.589,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4429,
+     0.2949
+    ]
+   ],
+   "recall": 0.5362318840579711,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "f1": 0.6981132075471698,
+   "per_label": {
+    "Benign": {
+     "support": 19931,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 69,
+     "rate": 0.5362318840579711
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.5362318840579711
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall tổng thể = 0.536 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 44,
+   "labeled_model_version": "5",
+   "retrain_total": 4,
+   "promotion_total": 3
+  },
+  {
+   "batch": 46,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "5",
+   "n_attack": 71,
+   "alert_rate": 0.0019,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 1.9866907670459706,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6364,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6289,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6256,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6129,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4528,
+     0.2949
+    ]
+   ],
+   "recall": 0.5522388059701493,
+   "precision": 0.9736842105263158,
+   "fpr": 5.016806301108714e-05,
+   "f1": 0.7047619047619048,
+   "per_label": {
+    "Benign": {
+     "support": 19933,
+     "rate": 5.016806301108714e-05
+    },
+    "Web Attack": {
+     "support": 67,
+     "rate": 0.5522388059701493
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.5441176470588235
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall tổng thể = 0.544 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 45,
+   "labeled_model_version": "5",
+   "retrain_total": 4,
+   "promotion_total": 3
+  },
+  {
+   "batch": 47,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "5",
+   "n_attack": 22,
+   "alert_rate": 0.00075,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.8853582973499264,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.5568,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.5596,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.556,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.5554,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4117,
+     0.2949
+    ]
+   ],
+   "recall": 0.5352112676056338,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "f1": 0.6972477064220184,
+   "per_label": {
+    "Benign": {
+     "support": 19929,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 71,
+     "rate": 0.5352112676056338
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.5410628019323671
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall tổng thể = 0.541 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 46,
+   "labeled_model_version": "5",
+   "retrain_total": 4,
+   "promotion_total": 3
+  },
+  {
+   "batch": 48,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "5",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.08008637933676671,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.4267,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.427,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.4284,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.4318,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.3659,
+     0.2949
+    ]
+   ],
+   "recall": 0.6818181818181818,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "f1": 0.8108108108108109,
+   "per_label": {
+    "Benign": {
+     "support": 19978,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 22,
+     "rate": 0.6818181818181818
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.5545851528384279
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall tổng thể = 0.555 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 47,
+   "labeled_model_version": "5",
+   "retrain": "accepted",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 49,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.09521423417171755,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.5466,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.5404,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.5421,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.5362,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4254,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "fpr": 0.0,
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "labeled_batch": 48,
+   "labeled_model_version": "5",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 50,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 12,
+   "drift_share": 0.16666666666666666,
+   "dataset_drift": false,
+   "score_drift": 0.07109786764248148,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8451,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8434,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8313,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8158,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.6068,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 49,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 51,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0001,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.06510722885820225,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.7409,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.7321,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7309,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.718,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5675,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 50,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 52,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.05497770275031433,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.7239,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.7183,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7134,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.7049,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5428,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0001,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0001
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 51,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 53,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.08058723867989755,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8383,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8267,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8202,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8042,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5961,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 52,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 54,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.08469375057151686,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.7877,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.7803,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7738,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.7613,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5809,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 53,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 55,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.061314062895661076,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6728,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6678,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6607,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6509,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4809,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 54,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 56,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.08294017614758652,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6358,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6389,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6285,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6231,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4208,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 55,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 57,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 29,
+   "alert_rate": 0.0014,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.3152883950022735,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.591,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.5873,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.5851,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.5789,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4284,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 56,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 58,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 32,
+   "alert_rate": 0.0016,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.3613993790513374,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.5513,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.5465,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.5451,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.5386,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.3726,
+     0.2949
+    ]
+   ],
+   "recall": 0.9655172413793104,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "f1": 0.9824561403508771,
+   "per_label": {
+    "Benign": {
+     "support": 19971,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 29,
+     "rate": 0.9655172413793104
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9655172413793104
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 57,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 59,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 27,
+   "alert_rate": 0.00135,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.2885971910050349,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.4704,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.4657,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.4653,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.4618,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.3634,
+     0.2949
+    ]
+   ],
+   "recall": 1.0,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "f1": 1.0,
+   "per_label": {
+    "Benign": {
+     "support": 19968,
+     "rate": 0.0
+    },
+    "Web Attack": {
+     "support": 32,
+     "rate": 1.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9836065573770492
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 58,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 60,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.11057634835694236,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.583,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.5769,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.5736,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.5652,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.3937,
+     0.2949
+    ]
+   ],
+   "recall": 0.9629629629629629,
+   "precision": 0.9629629629629629,
+   "fpr": 5.006759124818505e-05,
+   "f1": 0.9629629629629629,
+   "per_label": {
+    "Benign": {
+     "support": 19973,
+     "rate": 5.006759124818505e-05
+    },
+    "Web Attack": {
+     "support": 27,
+     "rate": 0.9629629629629629
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 59,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 61,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.11006760825932269,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.6989,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.6898,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.6856,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6693,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4343,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 60,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 62,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 8,
+   "drift_share": 0.1111111111111111,
+   "dataset_drift": false,
+   "score_drift": 0.12273266319389081,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.7116,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.7045,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7005,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.6869,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4662,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 61,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 63,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.10711034755051496,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.9433,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.9506,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.9277,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.9138,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5924,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 62,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 64,
+   "day": "2018-02-23",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.09474135823786187,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.7261,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.7205,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.7153,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.7053,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.4882,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 63,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 65,
+   "day": "2018-02-23",
+   "rows": 16993,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.08924641182432329,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.8543,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.8458,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.8396,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.8244,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.5906,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 64,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 66,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 14,
+   "drift_share": 0.19444444444444445,
+   "dataset_drift": false,
+   "score_drift": 0.10664760052644796,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Fwd Header Len",
+     0.1585,
+     0.1
+    ],
+    [
+     "Active Mean",
+     0.1777,
+     0.1133
+    ],
+    [
+     "Tot Fwd Pkts",
+     0.1552,
+     0.1
+    ],
+    [
+     "Subflow Fwd Pkts",
+     0.1552,
+     0.1
+    ],
+    [
+     "Active Max",
+     0.193,
+     0.1281
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16993,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 65,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 67,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0002,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.1824821492753768,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Active Mean",
+     0.1929,
+     0.1133
+    ],
+    [
+     "Active Min",
+     0.1579,
+     0.1
+    ],
+    [
+     "Active Max",
+     0.2002,
+     0.1281
+    ],
+    [
+     "Active Std",
+     0.1432,
+     0.1118
+    ],
+    [
+     "Fwd Pkt Len Min",
+     0.3882,
+     0.3975
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 66,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 68,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0001,
+   "n_drifted": 1,
+   "drift_share": 0.013888888888888888,
+   "dataset_drift": false,
+   "score_drift": 0.11668245139692598,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Active Mean",
+     0.1148,
+     0.1133
+    ],
+    [
+     "Active Min",
+     0.0962,
+     0.1
+    ],
+    [
+     "Active Max",
+     0.1156,
+     0.1281
+    ],
+    [
+     "Bwd Pkt Len Max",
+     0.5478,
+     0.6847
+    ],
+    [
+     "Flow IAT Min",
+     0.1582,
+     0.2134
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0002,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0002
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 67,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 69,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0001,
+   "n_drifted": 2,
+   "drift_share": 0.027777777777777776,
+   "dataset_drift": false,
+   "score_drift": 0.1900042803253448,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Active Min",
+     0.1084,
+     0.1
+    ],
+    [
+     "Active Mean",
+     0.121,
+     0.1133
+    ],
+    [
+     "Pkt Len Min",
+     0.4145,
+     0.4325
+    ],
+    [
+     "Fwd Pkt Len Min",
+     0.3771,
+     0.3975
+    ],
+    [
+     "Active Max",
+     0.1186,
+     0.1281
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0001,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0001
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 68,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 70,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0003,
+   "n_drifted": 5,
+   "drift_share": 0.06944444444444445,
+   "dataset_drift": false,
+   "score_drift": 0.14988616443894942,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Fwd PSH Flags",
+     0.2313,
+     0.2048
+    ],
+    [
+     "SYN Flag Cnt",
+     0.2313,
+     0.2048
+    ],
+    [
+     "Active Mean",
+     0.1246,
+     0.1133
+    ],
+    [
+     "Active Min",
+     0.1024,
+     0.1
+    ],
+    [
+     "Active Max",
+     0.1293,
+     0.1281
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0001,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0001
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 69,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 71,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0004,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 0.24543307825530608,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Active Max",
+     0.1439,
+     0.1281
+    ],
+    [
+     "Active Mean",
+     0.1241,
+     0.1133
+    ],
+    [
+     "Active Std",
+     0.1144,
+     0.1118
+    ],
+    [
+     "Fwd PSH Flags",
+     0.201,
+     0.2048
+    ],
+    [
+     "SYN Flag Cnt",
+     0.201,
+     0.2048
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0003,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0003
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 70,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 72,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.00285,
+   "n_drifted": 11,
+   "drift_share": 0.1527777777777778,
+   "dataset_drift": false,
+   "score_drift": 0.5907607007692579,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     2.95,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     2.95,
+     0.1
+    ],
+    [
+     "Active Max",
+     0.2047,
+     0.1281
+    ],
+    [
+     "Active Std",
+     0.1698,
+     0.1118
+    ],
+    [
+     "Active Mean",
+     0.1622,
+     0.1133
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0004,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0004
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 71,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 73,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 8030,
+   "alert_rate": 0.0101,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 1.724487563635464,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     12.15,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     12.15,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     4.9222,
+     0.1938
+    ],
+    [
+     "Flow Pkts/s",
+     0.6994,
+     0.1384
+    ],
+    [
+     "Fwd Pkts/s",
+     0.3572,
+     0.1273
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.00285,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.00285
+    }
+   },
+   "cum_recall": {
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 72,
+   "labeled_model_version": "6",
+   "retrain_total": 5,
+   "promotion_total": 4
+  },
+  {
+   "batch": 74,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 7458,
+   "alert_rate": 0.0094,
+   "n_drifted": 6,
+   "drift_share": 0.08333333333333333,
+   "dataset_drift": false,
+   "score_drift": 1.6954284708470027,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     10.0,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     10.0,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     2.0484,
+     0.1938
+    ],
+    [
+     "Flow Pkts/s",
+     0.2697,
+     0.1384
+    ],
+    [
+     "Idle Std",
+     0.1357,
+     0.104
+    ]
+   ],
+   "recall": 0.007721046077210461,
+   "precision": 0.3069306930693069,
+   "fpr": 0.011695906432748537,
+   "f1": 0.015063168124392614,
+   "per_label": {
+    "Benign": {
+     "support": 11970,
+     "rate": 0.011695906432748537
+    },
+    "Infiltration": {
+     "support": 8030,
+     "rate": 0.007721046077210461
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.007721046077210461,
+    "Web Attack": 0.9772727272727273
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.008 < 0.5 (8030 mẫu)",
+    "recall tổng thể = 0.018 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 73,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 6,
+   "promotion_total": 4
+  },
+  {
+   "batch": 75,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 8230,
+   "alert_rate": 0.0057,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 1.0049405440049088,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     6.55,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     6.55,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     0.4261,
+     0.1938
+    ],
+    [
+     "Active Min",
+     0.0881,
+     0.1
+    ],
+    [
+     "Active Mean",
+     0.083,
+     0.1133
+    ]
+   ],
+   "recall": 0.0054974524001072675,
+   "precision": 0.21808510638297873,
+   "fpr": 0.011720618721097113,
+   "f1": 0.010724561862411719,
+   "per_label": {
+    "Benign": {
+     "support": 12542,
+     "rate": 0.011720618721097113
+    },
+    "Infiltration": {
+     "support": 7458,
+     "rate": 0.0054974524001072675
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.0054974524001072675
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.005 < 0.5 (7458 mẫu)",
+    "recall tổng thể = 0.005 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 74,
+   "labeled_model_version": "6",
+   "retrain_total": 6,
+   "promotion_total": 4
+  },
+  {
+   "batch": 76,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 7727,
+   "alert_rate": 0.00285,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 0.6763699044594627,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     4.05,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     4.05,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     0.5783,
+     0.1938
+    ],
+    [
+     "Active Min",
+     0.0906,
+     0.1
+    ],
+    [
+     "Active Mean",
+     0.0994,
+     0.1133
+    ]
+   ],
+   "recall": 0.003888213851761847,
+   "precision": 0.2807017543859649,
+   "fpr": 0.006966864910790144,
+   "f1": 0.007670182166826462,
+   "per_label": {
+    "Benign": {
+     "support": 11770,
+     "rate": 0.006966864910790144
+    },
+    "Infiltration": {
+     "support": 8230,
+     "rate": 0.003888213851761847
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.004653238143804182
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.005 < 0.5 (15688 mẫu)",
+    "recall tổng thể = 0.005 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 75,
+   "labeled_model_version": "6",
+   "retrain_total": 6,
+   "promotion_total": 4
+  },
+  {
+   "batch": 77,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 7715,
+   "alert_rate": 0.00905,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 1.5359208739157753,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     8.05,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     8.05,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     0.636,
+     0.1938
+    ],
+    [
+     "Flow Pkts/s",
+     0.1446,
+     0.1384
+    ],
+    [
+     "SYN Flag Cnt",
+     0.2028,
+     0.2048
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0046443412368614035,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 12273,
+     "rate": 0.0046443412368614035
+    },
+    "Infiltration": {
+     "support": 7727,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.0031176596199017723
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.003 < 0.5 (23415 mẫu)",
+    "recall tổng thể = 0.003 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 76,
+   "labeled_model_version": "6",
+   "retrain_total": 6,
+   "promotion_total": 4
+  },
+  {
+   "batch": 78,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0012,
+   "n_drifted": 5,
+   "drift_share": 0.06944444444444445,
+   "dataset_drift": false,
+   "score_drift": 0.41968066278216126,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     1.0,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     1.0,
+     0.1
+    ],
+    [
+     "Active Mean",
+     0.1299,
+     0.1133
+    ],
+    [
+     "Active Min",
+     0.1072,
+     0.1
+    ],
+    [
+     "Active Max",
+     0.1324,
+     0.1281
+    ]
+   ],
+   "recall": 0.0072585871678548285,
+   "precision": 0.30939226519337015,
+   "fpr": 0.010175010175010175,
+   "f1": 0.014184397163120567,
+   "per_label": {
+    "Benign": {
+     "support": 12285,
+     "rate": 0.010175010175010175
+    },
+    "Infiltration": {
+     "support": 7715,
+     "rate": 0.0072585871678548285
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.004143912624477996
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.004 < 0.5 (31130 mẫu)",
+    "recall tổng thể = 0.004 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 77,
+   "labeled_model_version": "6",
+   "retrain_total": 6,
+   "promotion_total": 4
+  },
+  {
+   "batch": 79,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 1,
+   "drift_share": 0.013888888888888888,
+   "dataset_drift": false,
+   "score_drift": 0.24628328382262063,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Active Mean",
+     0.1176,
+     0.1133
+    ],
+    [
+     "Active Std",
+     0.1114,
+     0.1118
+    ],
+    [
+     "Active Max",
+     0.1255,
+     0.1281
+    ],
+    [
+     "Active Min",
+     0.0839,
+     0.1
+    ],
+    [
+     "Idle Std",
+     0.0777,
+     0.104
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0012,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0012
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.004143912624477996
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.004 < 0.5 (31130 mẫu)",
+    "recall tổng thể = 0.004 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 78,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 7,
+   "promotion_total": 4
+  },
+  {
+   "batch": 80,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 2,
+   "drift_share": 0.027777777777777776,
+   "dataset_drift": false,
+   "score_drift": 0.13167685784541344,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Active Mean",
+     0.1244,
+     0.1133
+    ],
+    [
+     "Active Min",
+     0.1096,
+     0.1
+    ],
+    [
+     "Active Max",
+     0.124,
+     0.1281
+    ],
+    [
+     "Fwd Pkt Len Min",
+     0.3113,
+     0.3975
+    ],
+    [
+     "SYN Flag Cnt",
+     0.1575,
+     0.2048
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 79,
+   "labeled_model_version": "6",
+   "retrain_total": 7,
+   "promotion_total": 4
+  },
+  {
+   "batch": 81,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 6203,
+   "alert_rate": 0.01035,
+   "n_drifted": 5,
+   "drift_share": 0.06944444444444445,
+   "dataset_drift": false,
+   "score_drift": 1.789956007078112,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     11.8,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     11.8,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     0.7789,
+     0.1938
+    ],
+    [
+     "TotLen Fwd Pkts",
+     1.1775,
+     0.5616
+    ],
+    [
+     "Subflow Fwd Byts",
+     1.1775,
+     0.5616
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 80,
+   "labeled_model_version": "6",
+   "retrain_total": 7,
+   "promotion_total": 4
+  },
+  {
+   "batch": 82,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3774,
+   "alert_rate": 0.00715,
+   "n_drifted": 6,
+   "drift_share": 0.08333333333333333,
+   "dataset_drift": false,
+   "score_drift": 1.3938490228286304,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     7.2,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     7.2,
+     0.1
+    ],
+    [
+     "TotLen Fwd Pkts",
+     2.394,
+     0.5616
+    ],
+    [
+     "Subflow Fwd Byts",
+     2.394,
+     0.5616
+    ],
+    [
+     "Bwd Pkts/s",
+     0.6363,
+     0.1938
+    ]
+   ],
+   "recall": 0.00999516363050137,
+   "precision": 0.2995169082125604,
+   "fpr": 0.010509531057476262,
+   "f1": 0.019344773790951637,
+   "per_label": {
+    "Benign": {
+     "support": 13797,
+     "rate": 0.010509531057476262
+    },
+    "Infiltration": {
+     "support": 6203,
+     "rate": 0.00999516363050137
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.00999516363050137
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.010 < 0.5 (6203 mẫu)",
+    "recall tổng thể = 0.010 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 81,
+   "labeled_model_version": "6",
+   "retrain_total": 7,
+   "promotion_total": 4
+  },
+  {
+   "batch": 83,
+   "day": "2018-02-28",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.00915,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 1.724205639324669,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     8.5,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     8.5,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     0.4969,
+     0.1938
+    ],
+    [
+     "Idle Std",
+     0.104,
+     0.104
+    ],
+    [
+     "Active Mean",
+     0.1002,
+     0.1133
+    ]
+   ],
+   "recall": 0.0029146793852676206,
+   "precision": 0.07692307692307693,
+   "fpr": 0.008135091827930482,
+   "f1": 0.005616543272912944,
+   "per_label": {
+    "Benign": {
+     "support": 16226,
+     "rate": 0.008135091827930482
+    },
+    "Infiltration": {
+     "support": 3774,
+     "rate": 0.0029146793852676206
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.007316828706023855
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.007 < 0.5 (9977 mẫu)",
+    "recall tổng thể = 0.007 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 82,
+   "labeled_model_version": "6",
+   "retrain_total": 7,
+   "promotion_total": 4
+  },
+  {
+   "batch": 84,
+   "day": "2018-02-28",
+   "rows": 19514,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 5.124525981346726e-05,
+   "n_drifted": 11,
+   "drift_share": 0.1527777777777778,
+   "dataset_drift": false,
+   "score_drift": 0.20604155163139,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "TotLen Fwd Pkts",
+     7.4296,
+     0.5616
+    ],
+    [
+     "Subflow Fwd Byts",
+     7.4296,
+     0.5616
+    ],
+    [
+     "Fwd Act Data Pkts",
+     1.964,
+     1.2653
+    ],
+    [
+     "Tot Fwd Pkts",
+     0.1323,
+     0.1
+    ],
+    [
+     "Subflow Fwd Pkts",
+     0.1323,
+     0.1
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.00915,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.00915
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.007316828706023855
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.007 < 0.5 (9977 mẫu)",
+    "recall tổng thể = 0.007 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 83,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 8,
+   "promotion_total": 4
+  },
+  {
+   "batch": 85,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.00015,
+   "n_drifted": 9,
+   "drift_share": 0.125,
+   "dataset_drift": false,
+   "score_drift": 0.19148973454150314,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Active Mean",
+     0.1937,
+     0.1133
+    ],
+    [
+     "Active Max",
+     0.2161,
+     0.1281
+    ],
+    [
+     "Active Std",
+     0.1803,
+     0.1118
+    ],
+    [
+     "Active Min",
+     0.141,
+     0.1
+    ],
+    [
+     "Fwd Header Len",
+     0.1089,
+     0.1
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5.124525981346726e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19514,
+     "rate": 5.124525981346726e-05
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 84,
+   "labeled_model_version": "6",
+   "retrain_total": 8,
+   "promotion_total": 4
+  },
+  {
+   "batch": 86,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0003,
+   "n_drifted": 12,
+   "drift_share": 0.16666666666666666,
+   "dataset_drift": false,
+   "score_drift": 0.26433979847286493,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Active Mean",
+     0.1666,
+     0.1133
+    ],
+    [
+     "Active Max",
+     0.1759,
+     0.1281
+    ],
+    [
+     "Active Std",
+     0.1461,
+     0.1118
+    ],
+    [
+     "Active Min",
+     0.1245,
+     0.1
+    ],
+    [
+     "Fwd PSH Flags",
+     0.2166,
+     0.2048
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.00015,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.00015
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 85,
+   "labeled_model_version": "6",
+   "retrain_total": 8,
+   "promotion_total": 4
+  },
+  {
+   "batch": 87,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 6111,
+   "alert_rate": 0.0018,
+   "n_drifted": 6,
+   "drift_share": 0.08333333333333333,
+   "dataset_drift": false,
+   "score_drift": 0.4045123399073474,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     2.15,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     2.15,
+     0.1
+    ],
+    [
+     "TotLen Fwd Pkts",
+     1.0071,
+     0.5616
+    ],
+    [
+     "Subflow Fwd Byts",
+     1.0071,
+     0.5616
+    ],
+    [
+     "Bwd Pkts/s",
+     0.2593,
+     0.1938
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0003,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0003
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 86,
+   "labeled_model_version": "6",
+   "retrain_total": 8,
+   "promotion_total": 4
+  },
+  {
+   "batch": 88,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 16303,
+   "alert_rate": 0.01275,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 2.29778343494207,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     12.2,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     12.2,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     1.1564,
+     0.1938
+    ],
+    [
+     "Flow Pkts/s",
+     0.1467,
+     0.1384
+    ],
+    [
+     "Active Min",
+     0.0849,
+     0.1
+    ]
+   ],
+   "recall": 0.0057273768613974796,
+   "precision": 0.9722222222222222,
+   "fpr": 7.199942400460797e-05,
+   "f1": 0.01138766878151944,
+   "per_label": {
+    "Benign": {
+     "support": 13889,
+     "rate": 7.199942400460797e-05
+    },
+    "Infiltration": {
+     "support": 6111,
+     "rate": 0.0057273768613974796
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.0057273768613974796
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.006 < 0.5 (6111 mẫu)",
+    "recall tổng thể = 0.006 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 87,
+   "labeled_model_version": "6",
+   "retrain_total": 8,
+   "promotion_total": 4
+  },
+  {
+   "batch": 89,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 9928,
+   "alert_rate": 0.0087,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 1.5751513689287304,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     7.35,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     7.35,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     0.5868,
+     0.1938
+    ],
+    [
+     "Idle Std",
+     0.0844,
+     0.104
+    ],
+    [
+     "Active Min",
+     0.0691,
+     0.1
+    ]
+   ],
+   "recall": 0.013923817702263388,
+   "precision": 0.8901960784313725,
+   "fpr": 0.007573708412226129,
+   "f1": 0.027418770382896484,
+   "per_label": {
+    "Benign": {
+     "support": 3697,
+     "rate": 0.007573708412226129
+    },
+    "Infiltration": {
+     "support": 16303,
+     "rate": 0.013923817702263388
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.01168912286963505
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.012 < 0.5 (22414 mẫu)",
+    "recall tổng thể = 0.012 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 88,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 9,
+   "promotion_total": 4
+  },
+  {
+   "batch": 90,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0002,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.22575608467420286,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Fwd IAT Min",
+     0.2263,
+     0.218
+    ],
+    [
+     "Idle Min",
+     0.306,
+     0.2949
+    ],
+    [
+     "Idle Max",
+     0.3164,
+     0.3061
+    ],
+    [
+     "Idle Mean",
+     0.3118,
+     0.303
+    ],
+    [
+     "Flow IAT Min",
+     0.2058,
+     0.2134
+    ]
+   ],
+   "recall": 0.014101531023368252,
+   "precision": 0.8045977011494253,
+   "fpr": 0.003375694996028594,
+   "f1": 0.027717283706196794,
+   "per_label": {
+    "Benign": {
+     "support": 10072,
+     "rate": 0.003375694996028594
+    },
+    "Infiltration": {
+     "support": 9928,
+     "rate": 0.014101531023368252
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.014101531023368252
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.014 < 0.5 (9928 mẫu)",
+    "recall tổng thể = 0.014 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 89,
+   "labeled_model_version": "6",
+   "retrain_total": 9,
+   "promotion_total": 4
+  },
+  {
+   "batch": 91,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 5e-05,
+   "n_drifted": 7,
+   "drift_share": 0.09722222222222222,
+   "dataset_drift": false,
+   "score_drift": 0.31797498492697623,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.3863,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.3824,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.3925,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.388,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.3619,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0002,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0002
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.014101531023368252
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.014 < 0.5 (9928 mẫu)",
+    "recall tổng thể = 0.014 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 90,
+   "labeled_model_version": "6",
+   "retrain_total": 9,
+   "promotion_total": 4
+  },
+  {
+   "batch": 92,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0008,
+   "n_drifted": 1,
+   "drift_share": 0.013888888888888888,
+   "dataset_drift": false,
+   "score_drift": 0.32035246733215683,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "Idle Std",
+     0.1132,
+     0.104
+    ],
+    [
+     "Fwd Pkt Len Min",
+     0.397,
+     0.3975
+    ],
+    [
+     "Pkt Len Min",
+     0.4151,
+     0.4325
+    ],
+    [
+     "SYN Flag Cnt",
+     0.1937,
+     0.2048
+    ],
+    [
+     "Fwd PSH Flags",
+     0.1937,
+     0.2048
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 5e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 5e-05
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.014101531023368252
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.014 < 0.5 (9928 mẫu)",
+    "recall tổng thể = 0.014 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 91,
+   "labeled_model_version": "6",
+   "retrain_total": 9,
+   "promotion_total": 4
+  },
+  {
+   "batch": 93,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 13047,
+   "alert_rate": 0.00185,
+   "n_drifted": 8,
+   "drift_share": 0.1111111111111111,
+   "dataset_drift": false,
+   "score_drift": 0.42804970890343885,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     2.05,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     2.05,
+     0.1
+    ],
+    [
+     "TotLen Fwd Pkts",
+     0.8517,
+     0.5616
+    ],
+    [
+     "Subflow Fwd Byts",
+     0.8517,
+     0.5616
+    ],
+    [
+     "Bwd Pkts/s",
+     0.275,
+     0.1938
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0008,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0008
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.014101531023368252
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.014 < 0.5 (9928 mẫu)",
+    "recall tổng thể = 0.014 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 92,
+   "labeled_model_version": "6",
+   "retrain_total": 9,
+   "promotion_total": 4
+  },
+  {
+   "batch": 94,
+   "day": "2018-03-01",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 15711,
+   "alert_rate": 0.00965,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 1.7634327572937618,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     8.2,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     8.2,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     0.5774,
+     0.1938
+    ],
+    [
+     "Idle Std",
+     0.0902,
+     0.104
+    ],
+    [
+     "Active Min",
+     0.075,
+     0.1
+    ]
+   ],
+   "recall": 0.0027592550011496897,
+   "precision": 0.972972972972973,
+   "fpr": 0.00014382281029771322,
+   "f1": 0.005502904310608377,
+   "per_label": {
+    "Benign": {
+     "support": 6953,
+     "rate": 0.00014382281029771322
+    },
+    "Infiltration": {
+     "support": 13047,
+     "rate": 0.0027592550011496897
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.007660500544069641
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.008 < 0.5 (22975 mẫu)",
+    "recall tổng thể = 0.008 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 93,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 10,
+   "promotion_total": 4
+  },
+  {
+   "batch": 95,
+   "day": "2018-03-01",
+   "rows": 15442,
+   "model_version": "6",
+   "n_attack": 1236,
+   "alert_rate": 0.001813236627379873,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.6359313495729327,
+   "score_drifted": true,
+   "top_columns": [
+    [
+     "CWE Flag Count",
+     1.2304,
+     0.1
+    ],
+    [
+     "Fwd URG Flags",
+     1.2304,
+     0.1
+    ],
+    [
+     "Bwd Pkts/s",
+     0.2452,
+     0.1938
+    ],
+    [
+     "Idle Std",
+     0.1148,
+     0.104
+    ],
+    [
+     "Fwd Pkt Len Min",
+     0.3753,
+     0.3975
+    ]
+   ],
+   "recall": 0.010565845585895232,
+   "precision": 0.8601036269430051,
+   "fpr": 0.006295173700163208,
+   "f1": 0.020875251509054327,
+   "per_label": {
+    "Benign": {
+     "support": 4289,
+     "rate": 0.006295173700163208
+    },
+    "Infiltration": {
+     "support": 15711,
+     "rate": 0.010565845585895232
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.010565845585895232
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.011 < 0.5 (15711 mẫu)",
+    "recall tổng thể = 0.011 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 94,
+   "labeled_model_version": "6",
+   "retrain_total": 10,
+   "promotion_total": 4
+  },
+  {
+   "batch": 96,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0001,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.01046841626240856,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "URG Flag Cnt",
+     0.4311,
+     0.2263
+    ],
+    [
+     "FIN Flag Cnt",
+     0.1279,
+     0.1
+    ],
+    [
+     "Bwd Pkt Len Mean",
+     0.5611,
+     0.5559
+    ],
+    [
+     "Bwd Seg Size Avg",
+     0.5611,
+     0.5559
+    ],
+    [
+     "Pkt Len Mean",
+     0.5919,
+     0.7313
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0019709981697874136,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 14206,
+     "rate": 0.0019709981697874136
+    },
+    "Infiltration": {
+     "support": 1236,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.00979524399598749
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.010 < 0.5 (16947 mẫu)",
+    "recall tổng thể = 0.010 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 95,
+   "labeled_model_version": "6",
+   "retrain_total": 10,
+   "promotion_total": 4
+  },
+  {
+   "batch": 97,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 5,
+   "drift_share": 0.06944444444444445,
+   "dataset_drift": false,
+   "score_drift": 0.011163672796968102,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Bwd Header Len",
+     0.1362,
+     0.1
+    ],
+    [
+     "Tot Bwd Pkts",
+     0.1358,
+     0.1
+    ],
+    [
+     "Subflow Bwd Pkts",
+     0.1358,
+     0.1
+    ],
+    [
+     "TotLen Bwd Pkts",
+     0.1329,
+     0.1
+    ],
+    [
+     "Subflow Bwd Byts",
+     0.1328,
+     0.1
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0001,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0001
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.00979524399598749
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.010 < 0.5 (16947 mẫu)",
+    "recall tổng thể = 0.010 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 96,
+   "labeled_model_version": "6",
+   "retrain_total": 10,
+   "promotion_total": 4
+  },
+  {
+   "batch": 98,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 1,
+   "drift_share": 0.013888888888888888,
+   "dataset_drift": false,
+   "score_drift": 0.011207780536950544,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Idle Std",
+     0.1374,
+     0.104
+    ],
+    [
+     "Flow IAT Min",
+     0.1913,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.1922,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.1952,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.188,
+     0.2995
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.00979524399598749
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.010 < 0.5 (16947 mẫu)",
+    "recall tổng thể = 0.010 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 97,
+   "labeled_model_version": "6",
+   "retrain_total": 10,
+   "promotion_total": 4
+  },
+  {
+   "batch": 99,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0001,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.01019487920549377,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.1626,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.1603,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.1689,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.1595,
+     0.2995
+    ],
+    [
+     "Bwd Pkts/s",
+     0.0871,
+     0.1938
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Infiltration": 0.00979524399598749
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Infiltration] = 0.010 < 0.5 (16947 mẫu)",
+    "recall tổng thể = 0.010 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 98,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 11,
+   "promotion_total": 4
+  },
+  {
+   "batch": 100,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.011458943965304483,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Fwd IAT Min",
+     0.1322,
+     0.218
+    ],
+    [
+     "Flow IAT Min",
+     0.1219,
+     0.2134
+    ],
+    [
+     "Tot Fwd Pkts",
+     0.0535,
+     0.1
+    ],
+    [
+     "Subflow Fwd Pkts",
+     0.0535,
+     0.1
+    ],
+    [
+     "Flow IAT Mean",
+     0.1295,
+     0.2525
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0001,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0001
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 99,
+   "labeled_model_version": "6",
+   "retrain_total": 11,
+   "promotion_total": 4
+  },
+  {
+   "batch": 101,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.012638182664052455,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.3839,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.3793,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.3811,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.3671,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.2528,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 100,
+   "labeled_model_version": "6",
+   "retrain_total": 11,
+   "promotion_total": 4
+  },
+  {
+   "batch": 102,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 591,
+   "alert_rate": 0.0,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.013946399121526593,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.3945,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.3963,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.3865,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.379,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.2432,
+     0.2949
+    ]
+   ],
+   "recall": NaN,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 20000,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {},
+   "retrain_trigger": false,
+   "retrain_reasons": [],
+   "labeled_batch": 101,
+   "labeled_model_version": "6",
+   "retrain_total": 11,
+   "promotion_total": 4
+  },
+  {
+   "batch": 103,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 1592,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.009016471499774999,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Fwd IAT Min",
+     0.1953,
+     0.218
+    ],
+    [
+     "Flow IAT Min",
+     0.1911,
+     0.2134
+    ],
+    [
+     "Flow IAT Mean",
+     0.1897,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.1901,
+     0.2995
+    ],
+    [
+     "Fwd Header Len",
+     0.0503,
+     0.1
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 19409,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 591,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (591 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 102,
+   "labeled_model_version": "6",
+   "retrain_total": 11,
+   "promotion_total": 4
+  },
+  {
+   "batch": 104,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 4330,
+   "alert_rate": 5e-05,
+   "n_drifted": 1,
+   "drift_share": 0.013888888888888888,
+   "dataset_drift": false,
+   "score_drift": 0.008316406199785348,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Fwd Header Len",
+     0.1452,
+     0.1
+    ],
+    [
+     "Flow IAT Min",
+     0.1529,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.1505,
+     0.218
+    ],
+    [
+     "Tot Fwd Pkts",
+     0.0665,
+     0.1
+    ],
+    [
+     "Subflow Fwd Pkts",
+     0.0665,
+     0.1
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 18408,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 1592,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (2183 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 103,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 12,
+   "promotion_total": 4
+  },
+  {
+   "batch": 105,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 5576,
+   "alert_rate": 5e-05,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.008745820151178358,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Fwd Header Len",
+     0.2852,
+     0.1
+    ],
+    [
+     "Tot Fwd Pkts",
+     0.118,
+     0.1
+    ],
+    [
+     "Subflow Fwd Pkts",
+     0.118,
+     0.1
+    ],
+    [
+     "Down/Up Ratio",
+     0.7032,
+     0.7016
+    ],
+    [
+     "URG Flag Cnt",
+     0.2258,
+     0.2263
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 6.381620931716656e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 15670,
+     "rate": 6.381620931716656e-05
+    },
+    "Bot": {
+     "support": 4330,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (4330 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 104,
+   "labeled_model_version": "6",
+   "retrain_total": 12,
+   "promotion_total": 4
+  },
+  {
+   "batch": 106,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3723,
+   "alert_rate": 5e-05,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.008589353048263759,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.1222,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.1192,
+     0.218
+    ],
+    [
+     "Down/Up Ratio",
+     0.3651,
+     0.7016
+    ],
+    [
+     "Flow IAT Mean",
+     0.1214,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.1237,
+     0.2995
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 6.932889628397117e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 14424,
+     "rate": 6.932889628397117e-05
+    },
+    "Bot": {
+     "support": 5576,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (9906 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 105,
+   "labeled_model_version": "6",
+   "retrain_total": 12,
+   "promotion_total": 4
+  },
+  {
+   "batch": 107,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 10427,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.01560331327320359,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Down/Up Ratio",
+     0.6353,
+     0.7016
+    ],
+    [
+     "Flow Pkts/s",
+     0.082,
+     0.1384
+    ],
+    [
+     "Fwd Pkts/s",
+     0.0752,
+     0.1273
+    ],
+    [
+     "Bwd Pkt Len Mean",
+     0.3279,
+     0.5559
+    ],
+    [
+     "Bwd Seg Size Avg",
+     0.3279,
+     0.5559
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 6.1436382625791e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16277,
+     "rate": 6.1436382625791e-05
+    },
+    "Bot": {
+     "support": 3723,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (13629 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 106,
+   "labeled_model_version": "6",
+   "retrain_total": 12,
+   "promotion_total": 4
+  },
+  {
+   "batch": 108,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 8098,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.014215497066954902,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Down/Up Ratio",
+     0.6388,
+     0.7016
+    ],
+    [
+     "Bwd IAT Min",
+     0.0562,
+     0.1266
+    ],
+    [
+     "Fwd Pkts/s",
+     0.0561,
+     0.1273
+    ],
+    [
+     "Idle Std",
+     0.0452,
+     0.104
+    ],
+    [
+     "Flow Pkts/s",
+     0.0597,
+     0.1384
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 9573,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 10427,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (24056 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 107,
+   "labeled_model_version": "6",
+   "retrain_total": 12,
+   "promotion_total": 4
+  },
+  {
+   "batch": 109,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 9050,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.015507625323022809,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Down/Up Ratio",
+     0.6314,
+     0.7016
+    ],
+    [
+     "Bwd Pkts/s",
+     0.1201,
+     0.1938
+    ],
+    [
+     "URG Flag Cnt",
+     0.1373,
+     0.2263
+    ],
+    [
+     "Flow Pkts/s",
+     0.0729,
+     0.1384
+    ],
+    [
+     "Fwd Pkts/s",
+     0.0666,
+     0.1273
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 11902,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 8098,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (32154 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 108,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 13,
+   "promotion_total": 4
+  },
+  {
+   "batch": 110,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 8694,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.01245827452063422,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Down/Up Ratio",
+     0.5097,
+     0.7016
+    ],
+    [
+     "Bwd Pkt Len Mean",
+     0.3213,
+     0.5559
+    ],
+    [
+     "Bwd Seg Size Avg",
+     0.3213,
+     0.5559
+    ],
+    [
+     "Pkt Size Avg",
+     0.3606,
+     0.7616
+    ],
+    [
+     "Bwd IAT Std",
+     0.1295,
+     0.2741
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 10950,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 9050,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (9050 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 109,
+   "labeled_model_version": "6",
+   "retrain_total": 13,
+   "promotion_total": 4
+  },
+  {
+   "batch": 111,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3479,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.014004025541854578,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.1974,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.1928,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.1897,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.1866,
+     0.2995
+    ],
+    [
+     "Bwd IAT Min",
+     0.058,
+     0.1266
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 11306,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 8694,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (17744 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 110,
+   "labeled_model_version": "6",
+   "retrain_total": 13,
+   "promotion_total": 4
+  },
+  {
+   "batch": 112,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3794,
+   "alert_rate": 0.0,
+   "n_drifted": 2,
+   "drift_share": 0.027777777777777776,
+   "dataset_drift": false,
+   "score_drift": 0.014557404144535793,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.2401,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.2384,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.2302,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.2243,
+     0.2995
+    ],
+    [
+     "Down/Up Ratio",
+     0.2603,
+     0.7016
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16521,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 3479,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (21223 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 111,
+   "labeled_model_version": "6",
+   "retrain_total": 13,
+   "promotion_total": 4
+  },
+  {
+   "batch": 113,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3623,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.011750508423070112,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.2019,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.1998,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.193,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.1865,
+     0.2995
+    ],
+    [
+     "Fwd Pkts/s",
+     0.0563,
+     0.1273
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16206,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 3794,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (25017 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 112,
+   "labeled_model_version": "6",
+   "retrain_total": 13,
+   "promotion_total": 4
+  },
+  {
+   "batch": 114,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3526,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.014392542796678849,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.165,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.1651,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.1597,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.1602,
+     0.2995
+    ],
+    [
+     "Bwd IAT Min",
+     0.0474,
+     0.1266
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16377,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 3623,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (28640 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 113,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 14,
+   "promotion_total": 4
+  },
+  {
+   "batch": 115,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 4422,
+   "alert_rate": 0.0,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.011932119152512759,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Fwd IAT Min",
+     0.3713,
+     0.218
+    ],
+    [
+     "Flow IAT Min",
+     0.3527,
+     0.2134
+    ],
+    [
+     "Flow IAT Mean",
+     0.342,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.3404,
+     0.2995
+    ],
+    [
+     "Fwd Pkts/s",
+     0.0828,
+     0.1273
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16474,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 3526,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (3526 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 114,
+   "labeled_model_version": "6",
+   "retrain_total": 14,
+   "promotion_total": 4
+  },
+  {
+   "batch": 116,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3862,
+   "alert_rate": 0.0,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 0.012076483579436637,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.3135,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.3161,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.3003,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.2931,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.1652,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 15578,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 4422,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (7948 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 115,
+   "labeled_model_version": "6",
+   "retrain_total": 14,
+   "promotion_total": 4
+  },
+  {
+   "batch": 117,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 4640,
+   "alert_rate": 0.0,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.01462809254470432,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.4225,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.4252,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.4029,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.3902,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.2065,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16138,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 3862,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (11810 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 116,
+   "labeled_model_version": "6",
+   "retrain_total": 14,
+   "promotion_total": 4
+  },
+  {
+   "batch": 118,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3846,
+   "alert_rate": 0.0,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.014496646460300506,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.3739,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.3799,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.3591,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.3524,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.2066,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 15360,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 4640,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (16450 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 117,
+   "labeled_model_version": "6",
+   "retrain_total": 14,
+   "promotion_total": 4
+  },
+  {
+   "batch": 119,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3169,
+   "alert_rate": 0.0,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 0.013272841393382775,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.2812,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.279,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.2713,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.266,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.169,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16154,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 3846,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (20296 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 118,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 15,
+   "promotion_total": 4
+  },
+  {
+   "batch": 120,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3570,
+   "alert_rate": 0.0,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 0.014658796245629305,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.2794,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.2797,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.2683,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.2641,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.1503,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16831,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 3169,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (3169 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 119,
+   "labeled_model_version": "6",
+   "retrain_total": 15,
+   "promotion_total": 4
+  },
+  {
+   "batch": 121,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 4123,
+   "alert_rate": 0.0,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 0.01409918776075951,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.2694,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.2672,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.2532,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.2444,
+     0.2995
+    ],
+    [
+     "Fwd Pkts/s",
+     0.0653,
+     0.1273
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16430,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 3570,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (6739 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 120,
+   "labeled_model_version": "6",
+   "retrain_total": 15,
+   "promotion_total": 4
+  },
+  {
+   "batch": 122,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 7518,
+   "alert_rate": 5e-05,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.009203759244904122,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.1485,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.1458,
+     0.218
+    ],
+    [
+     "Fwd Pkts/s",
+     0.0842,
+     0.1273
+    ],
+    [
+     "Flow Pkts/s",
+     0.0903,
+     0.1384
+    ],
+    [
+     "Down/Up Ratio",
+     0.4284,
+     0.7016
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 15877,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 4123,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (10862 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 121,
+   "labeled_model_version": "6",
+   "retrain_total": 15,
+   "promotion_total": 4
+  },
+  {
+   "batch": 123,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 4310,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.015053144113042344,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Fwd IAT Min",
+     0.156,
+     0.218
+    ],
+    [
+     "Flow IAT Min",
+     0.1488,
+     0.2134
+    ],
+    [
+     "Flow IAT Mean",
+     0.1439,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.145,
+     0.2995
+    ],
+    [
+     "Fwd Pkts/s",
+     0.06,
+     0.1273
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 8.01153661272232e-05,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 12482,
+     "rate": 8.01153661272232e-05
+    },
+    "Bot": {
+     "support": 7518,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (18380 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 122,
+   "labeled_model_version": "6",
+   "retrain_total": 15,
+   "promotion_total": 4
+  },
+  {
+   "batch": 124,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 3624,
+   "alert_rate": 0.0,
+   "n_drifted": 0,
+   "drift_share": 0.0,
+   "dataset_drift": false,
+   "score_drift": 0.013198237772981236,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.2012,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.2042,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.1933,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.1915,
+     0.2995
+    ],
+    [
+     "URG Flag Cnt",
+     0.098,
+     0.2263
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 15690,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 4310,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (22690 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 123,
+   "labeled_model_version": "6",
+   "retrain": "rejected",
+   "retrain_total": 16,
+   "promotion_total": 4
+  },
+  {
+   "batch": 125,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 4123,
+   "alert_rate": 0.0,
+   "n_drifted": 3,
+   "drift_share": 0.041666666666666664,
+   "dataset_drift": false,
+   "score_drift": 0.014697833940853056,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.2923,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.2918,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.2785,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.2705,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.1419,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 16376,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 3624,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (3624 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 124,
+   "labeled_model_version": "6",
+   "retrain_total": 16,
+   "promotion_total": 4
+  },
+  {
+   "batch": 126,
+   "day": "2018-03-02",
+   "rows": 20000,
+   "model_version": "6",
+   "n_attack": 1918,
+   "alert_rate": 0.0,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.008465929955059,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.3569,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.3605,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.346,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.3424,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.2009,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 15877,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 4123,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (7747 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 125,
+   "labeled_model_version": "6",
+   "retrain_total": 16,
+   "promotion_total": 4
+  },
+  {
+   "batch": 127,
+   "day": "2018-03-02",
+   "rows": 15788,
+   "model_version": "6",
+   "n_attack": 0,
+   "alert_rate": 0.0,
+   "n_drifted": 4,
+   "drift_share": 0.05555555555555555,
+   "dataset_drift": false,
+   "score_drift": 0.010530243085237468,
+   "score_drifted": false,
+   "top_columns": [
+    [
+     "Flow IAT Min",
+     0.4228,
+     0.2134
+    ],
+    [
+     "Fwd IAT Min",
+     0.4248,
+     0.218
+    ],
+    [
+     "Flow IAT Mean",
+     0.4158,
+     0.2525
+    ],
+    [
+     "Fwd IAT Mean",
+     0.413,
+     0.2995
+    ],
+    [
+     "Idle Min",
+     0.2874,
+     0.2949
+    ]
+   ],
+   "recall": 0.0,
+   "precision": 0.0,
+   "fpr": 0.0,
+   "f1": 0.0,
+   "per_label": {
+    "Benign": {
+     "support": 18082,
+     "rate": 0.0
+    },
+    "Bot": {
+     "support": 1918,
+     "rate": 0.0
+    }
+   },
+   "cum_recall": {
+    "Bot": 0.0
+   },
+   "retrain_trigger": true,
+   "retrain_reasons": [
+    "recall[Bot] = 0.000 < 0.5 (9665 mẫu)",
+    "recall tổng thể = 0.000 < mốc 0.999 - 0.1"
+   ],
+   "labeled_batch": 126,
+   "labeled_model_version": "6",
+   "retrain_total": 16,
+   "promotion_total": 4
+  }
+ ]
+}
