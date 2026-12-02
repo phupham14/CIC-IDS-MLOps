@@ -52,6 +52,14 @@ retrain_sim:                      # vòng tái huấn luyện của Kịch bản
   # holdout so sánh: test.parquet + production_holdout của các ngày <= ngày retrain; lớp mục tiêu = lớp không có
   # trong train; tiêu chí promote: models.yaml, mục promotion
 
+pipeline:                         # DAG Airflow (pipelines/airflow/dags, src/pipelines/tasks.py); dùng registry THẬT
+  experiment: cic-ids-pipeline
+  api_url: http://localhost:8000      # ghi đè: biến môi trường API_URL (trong Docker: http://api:8000)
+  work_dir: data/interim/pipeline     # holdout theo ngày + báo cáo so sánh
+  stream_val_frac: 0.1                # như retrain_sim
+  min_batches_between: 5              # thời gian chờ giữa hai lần quyết định (tính theo lô giám sát)
+  max_train_rows: 500000              # lấy mẫu phân tầng phần train gốc khi retrain trong Docker (null = như models.yaml)
+
 live:                             # giám sát trực tiếp từ log của API (src/monitoring/live.py, INTERFACE.md mục 3)
   predictions_dir: logs/predictions   # API ghi: date=YYYY-MM-DD/part-*.parquet
   labels_dir: logs/labels             # nhãn đến trễ (replay.py ghi): request_id, Label
