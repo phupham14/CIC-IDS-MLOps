@@ -79,6 +79,7 @@ def holdout_upto(path, day, out_dir):
     """Phần holdout của các ngày <= day (ghi ra file để compare.py đọc)."""
     out = Path(out_dir) / f"holdout_upto_{day}.parquet"
     if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
         t = pq.read_table(path)
         pq.write_table(t.filter(pc.less_equal(t["meta_day"], day)), out)
     return out
@@ -130,34 +131,39 @@ def champion_params(cfg, mv, model_type):
 
 
 class Retrainer:
-    """Huấn luyện challenger trên cửa sổ mở rộng, đăng ký, so sánh với champion và promote nếu đạt."""
+    """Huấn luyện challenger trên cửa sổ mở rộng và đăng ký (train), so sánh với champion (compare).
 
-    def __init__(self, cfg, sim_c, features, out_dir, params, model_type="xgb"):
+    Dùng chung cho mô phỏng (__call__ = train + compare có promote) và DAG Airflow (từng bước một task).
+    max_train_rows: lấy mẫu phân tầng phần train gốc (demo nhẹ trong Docker); None = như models.yaml."""
+
+    def __init__(self, cfg, sim_c, features, out_dir, params, model_type="xgb", stream_val_frac=0.1,
+                 max_train_rows=None, run_prefix="retrain"):
         self.cfg, self.sim_c, self.features, self.out = cfg, sim_c, features, Path(out_dir)
         self.params, self.model_type = params, model_type
-        self.sim = cfg["retrain_sim"]
+        self.stream_val_frac, self.max_train_rows, self.run_prefix = stream_val_frac, max_train_rows, run_prefix
         self._train = self._val = None
         self.known = None
 
     def base(self):
         if self._train is None:                                    # nạp một lần, dùng cho mọi lần retrain
             m, proc = self.cfg["models"]["data"], S.processed_dir(self.cfg)
-            self._train = D.load_split(proc / "train.parquet", self.features, m["benign_frac_by_day"], m["seed"],
-                                       self.cfg["models"]["models"][self.model_type].get("max_train_rows"))
+            rows = self.max_train_rows or self.cfg["models"]["models"][self.model_type].get("max_train_rows")
+            self._train = D.load_split(proc / "train.parquet", self.features, m["benign_frac_by_day"], m["seed"], rows)
             self._val = D.load_split(proc / "val.parquet", self.features)
             self.known = set(map(str, np.unique(self._train.label)))
             log(f"Dữ liệu gốc: train {len(self._train):,} dòng, val {len(self._val):,} dòng")
         return self._train, self._val
 
-    def __call__(self, labeled, day, step):
+    def train(self, labeled, day, step):
+        """Huấn luyện + đăng ký @challenger. labeled: các Batch đã có nhãn (theo thời gian)."""
         base_tr, base_va = self.base()
-        add_tr, add_va = split_stream(labeled, self.sim["stream_val_frac"])
+        add_tr, add_va = split_stream(labeled, self.stream_val_frac)
         tr, va = concat([base_tr, add_tr]), concat([base_va, add_va])
         targets = new_attack_labels(np.concatenate([b.data.label for b in labeled]), self.known)
         mc, name = self.sim_c["models"], self.sim_c["models"]["registry"]["model_name"]
         R.setup(mc)
         t0 = time.time()
-        with mlflow.start_run(run_name=f"retrain-step{step:03d}-{day}") as run:
+        with mlflow.start_run(run_name=f"{self.run_prefix}-step{step:03d}-{day}") as run:
             spw = T.pos_weight(tr.y)
             mlflow.set_tags({"stage": "retrain", "model_type": self.model_type, "step": step, "day": day})
             mlflow.log_params({**self.params, "train_rows": len(tr), "val_rows": len(va),
@@ -175,20 +181,32 @@ class Retrainer:
         mv = R.register(info.model_uri, name, mc["registry"]["challenger_alias"],
                         tags={"model_type": self.model_type, "train_run_id": run.info.run_id, "retrain_step": step,
                               "retrain_day": day})
+        log(f"Challenger v{mv.version} ({self.model_type}) ngưỡng {thr:.4f}, mục tiêu {targets} "
+            f"({time.time() - t0:.0f}s)")
+        return {"version": str(mv.version), "threshold": thr, "targets": targets, "day": day,
+                "train_rows": int(len(base_tr) + len(add_tr)), "stream_rows": int(len(add_tr) + len(add_va)),
+                "train_seconds": round(time.time() - t0, 1)}
+
+    def compare(self, version, day, targets, promote):
+        """compare.run_comparison trên test + holdout của các ngày <= day; promote nếu đạt và promote=True."""
+        mc = self.sim_c["models"]
         holdouts = [S.processed_dir(self.cfg) / "test.parquet",
                     holdout_upto(S.processed_dir(self.cfg) / self.cfg["stream"]["holdout_file"], day, self.out)]
         mc_cmp = {**mc, "reports_dir": str(self.out / "compare")}
-        rep = C.run_comparison(mc_cmp, str(mv.version), None, [str(h) for h in holdouts], targets, promote=True)
+        rep = C.run_comparison(mc_cmp, str(version), None, [str(h) for h in holdouts], targets, promote=promote)
         R.setup(mc)
         failed = [c["check"] for c in rep["checks"] if not c["passed"]]
-        log(f"Retrain bước {step} ({day}): challenger v{mv.version} ngưỡng {thr:.4f}, mục tiêu {targets} -> "
-            + ("NHẬN" if rep["accepted"] else f"GIỮ champion (không đạt: {failed})")
-            + f" ({time.time() - t0:.0f}s)")
-        return {"accepted": rep["accepted"], "version": str(mv.version), "threshold": thr, "targets": targets,
+        log(f"So sánh challenger v{version} ({day}): "
+            + ("NHẬN" if rep["accepted"] else f"GIỮ champion (không đạt: {failed})"))
+        return {"accepted": rep["accepted"], "version": str(version), "champion": (rep.get("champion") or {}).get("version"),
                 "failed_checks": failed, "notes": rep["notes"],
-                "checks": [{k: c[k] for k in ("check", "passed", "challenger", "champion")} for c in rep["checks"]],
-                "train_rows": int(len(base_tr) + len(add_tr)), "stream_rows": int(len(add_tr) + len(add_va)),
-                "seconds": round(time.time() - t0, 1)}
+                "checks": [{k: c[k] for k in ("check", "passed", "challenger", "champion")} for c in rep["checks"]]}
+
+    def __call__(self, labeled, day, step):
+        t0 = time.time()
+        tr = self.train(labeled, day, step)
+        res = self.compare(tr["version"], day, tr["targets"], promote=True)
+        return {**tr, **res, "seconds": round(time.time() - t0, 1)}
 
 
 # ---------------------------------------------------------------------------------------------- vòng mô phỏng
@@ -345,7 +363,7 @@ def main():
         return baselines[m.version]
 
     detector_fn = (lambda m: None) if args.skip_drift else (lambda m: DR.build_detector(sc, features, m)[0])
-    retrainer = Retrainer(cfg, sc, features, work, params, model_type)
+    retrainer = Retrainer(cfg, sc, features, work, params, model_type, sim["stream_val_frac"])
     pusher = DR.make_pusher(cfg, args.push_url, {"scenario": f"retrain_{scenario}"})
     simulator = Simulator(cfg, model, detector_fn, baseline_fn, retrainer, lambda v: DR.load_model(sc, v), pusher)
     batches = S.scenario_batches(cfg, scenario, features)

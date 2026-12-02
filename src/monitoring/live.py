@@ -197,6 +197,9 @@ class LiveMonitor:
             self.state["cum"][p["model_version"]] = {k: list(v) for k, v in cum.items()}
             row = {"type": "labels", "labeled_batch": p["batch"], "day": p["day"],
                    "model_version": p["model_version"], "labeled_rows": int(len(df)), **res}
+            self.state.setdefault("trigger", {})[p["model_version"]] = {     # trạng thái mới nhất, DAG Airflow đọc
+                "active": res["retrain_trigger"], "reasons": res["retrain_reasons"], "labeled_batch": p["batch"],
+                "day": p["day"]}
             ev = self.state["events"]
             if res["retrain_trigger"] and "first_retrain_trigger" not in ev:
                 ev["first_retrain_trigger"] = {"labeled_batch": p["batch"], "day": p["day"],

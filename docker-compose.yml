@@ -1,3 +1,4 @@
+# Cổng phía host đổi được qua biến môi trường (vd MLFLOW_PORT=5050) khi máy đã có dịch vụ khác dùng cổng mặc định.
 services:
   mlflow:
     build:
@@ -6,7 +7,7 @@ services:
     image: cic-ids-app:latest
     container_name: cic-ids-mlflow
     ports:
-      - "5000:5000"
+      - "${MLFLOW_PORT:-5000}:5000"
     environment:
       - MLFLOW_SERVER_ALLOWED_HOSTS=*
       - MLFLOW_SERVER_DISABLE_SECURITY_MIDDLEWARE=true
@@ -33,7 +34,7 @@ services:
       dockerfile: deploy/docker/Dockerfile.api
     container_name: cic-ids-api
     ports:
-      - "8000:8000"
+      - "${API_PORT:-8000}:8000"
     environment:
       - MLFLOW_TRACKING_URI=http://mlflow:5000
       - MODELS_CONFIG=models.yaml
@@ -54,14 +55,14 @@ services:
     image: prom/pushgateway:v1.9.0
     container_name: cic-ids-pushgateway
     ports:
-      - "9091:9091"
+      - "${PUSHGATEWAY_PORT:-9091}:9091"
     restart: unless-stopped
 
   prometheus:
     image: prom/prometheus:v2.53.0
     container_name: cic-ids-prometheus
     ports:
-      - "9090:9090"
+      - "${PROMETHEUS_PORT:-9090}:9090"
     volumes:
       - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
@@ -77,7 +78,7 @@ services:
     image: grafana/grafana:11.1.0
     container_name: cic-ids-grafana
     ports:
-      - "3000:3000"
+      - "${GRAFANA_PORT:-3000}:3000"
     environment:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=admin
@@ -90,6 +91,64 @@ services:
       - prometheus
     restart: unless-stopped
 
+  airflow-db:
+    image: postgres:16-alpine
+    container_name: cic-ids-airflow-db
+    environment:
+      - POSTGRES_USER=airflow
+      - POSTGRES_PASSWORD=airflow
+      - POSTGRES_DB=airflow
+    volumes:
+      - airflow_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  airflow:                        # DAG: ids_monitoring, ids_retrain, ids_training (pipelines/airflow/dags)
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.airflow
+    image: cic-ids-airflow:latest
+    container_name: cic-ids-airflow
+    ports:
+      - "${AIRFLOW_PORT:-8080}:8080"
+    user: "${AIRFLOW_UID:-50000}:0"
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@airflow-db/airflow
+      - AIRFLOW__CORE__LOAD_EXAMPLES=false
+      - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=true   # bật DAG trên giao diện khi bắt đầu demo
+      - AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL=30
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - API_URL=http://api:8000
+      - PUSHGATEWAY_URL=http://pushgateway:9091
+      - IDS_MONITOR_INTERVAL_MIN=2
+      - PYTHONUTF8=1
+    volumes:
+      - ./pipelines/airflow/dags:/opt/airflow/dags
+      - ./pipelines/airflow/logs:/opt/airflow/logs
+      - ./src:/opt/ids/src
+      - ./data:/opt/ids/data
+      - ./logs:/opt/ids/logs
+      - ./reports:/opt/ids/reports
+      - ./models.yaml:/opt/ids/models.yaml:ro
+      - ./monitoring.yaml:/opt/ids/monitoring.yaml:ro
+      - ./params.yaml:/opt/ids/params.yaml:ro
+    command: >
+      bash -c "airflow db migrate &&
+      (airflow users create -u admin -p admin -r Admin -f Admin -l User -e admin@example.com || true) &&
+      airflow standalone"
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   prometheus_data:
   grafana_data:
+  airflow_db:
