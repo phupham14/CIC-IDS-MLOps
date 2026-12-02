@@ -69,49 +69,24 @@ Hệ thống phân loại lưu lượng mạng thành **lưu lượng bình thư
 
 ## 3. Kiến trúc hệ thống
 
-MLflow đóng vai trò **trung tâm** trong quản lý thí nghiệm và phiên bản mô hình. Các công cụ còn lại hỗ trợ tự động hóa quy trình, triển khai dịch vụ và giám sát hệ thống trong suốt vòng đời mô hình.
+MLflow đóng vai trò **trung tâm** trong quản lý thí nghiệm và phiên bản mô hình. Airflow điều phối huấn luyện, giám sát định kỳ và tái huấn luyện. API ghi log dự đoán để thành phần giám sát đọc lại. Retrain chỉ được kích hoạt khi **hiệu năng giảm lúc nhãn thật đến**; Data Drift chỉ dùng để cảnh báo.
 
 ```mermaid
 flowchart LR
-    subgraph DATA["Dữ liệu"]
-        RAW[(CSE-CIC-IDS2018<br/>CSV Network Flow)]
-        PREP[Tiền xử lý<br/>& Feature Engineering]
-    end
-
-    subgraph TRAIN["Huấn luyện"]
-        TR[Huấn luyện mô hình<br/>LR · RF · XGBoost]
-        EVAL[Đánh giá<br/>trên tập kiểm định]
-    end
-
-    subgraph MLFLOW["MLflow"]
-        TRACK[Tracking<br/>params · metrics · artifacts]
-        REG[Model Registry<br/>phiên bản · trạng thái]
-    end
-
-    subgraph SERVE["Triển khai (Docker)"]
-        API[FastAPI<br/>REST /predict]
-    end
-
-    subgraph MON["Giám sát"]
-        EVI[Evidently<br/>Data / Prediction Drift]
-        PROM[Prometheus]
-        GRAF[Grafana Dashboard]
-    end
-
-    AIR{{Apache Airflow<br/>Điều phối pipeline}}
-    CLIENT([Ứng dụng / Client])
-
-    RAW --> PREP --> TR --> EVAL
-    TR -. log .-> TRACK
-    EVAL -->|mô hình tốt nhất| REG
-    REG -->|load model| API
-    CLIENT -->|network flow| API -->|Benign / Attack| CLIENT
-    API -->|input & prediction logs| EVI
-    API -->|latency · requests · errors| PROM --> GRAF
-    EVI -->|drift vượt ngưỡng| AIR
-    AIR -->|kích hoạt| PREP
-    AIR -->|kích hoạt| TR
+    RAW[("CSE-CIC-IDS2018")] --> PREP["Tiền xử lý<br/>chia theo thời gian"] --> TRAIN["Huấn luyện<br/>XGBoost · SVM"]
+    TRAIN -->|"Champion–Challenger"| REG["MLflow<br/>Tracking · Registry"]
+    REG -->|"@champion"| API["FastAPI<br/>(Docker)"]
+    CLIENT(["Client"]) <-->|"luồng mạng / Benign·Attack"| API
+    API -->|"log dự đoán"| LOGS[("logs/<br/>dự đoán + nhãn trễ")]
+    LOGS --> MON["Airflow: ids_monitoring<br/>Evidently drift + recall"]
+    MON -->|"chỉ số"| OBS["Pushgateway → Prometheus<br/>→ Grafana"]
+    API -->|"requests · latency"| OBS
+    MON -->|"recall giảm"| RET["Airflow: ids_retrain<br/>challenger → so sánh → promote"]
+    RET --> REG
+    RET -->|"POST /reload"| API
 ```
+
+Sơ đồ chi tiết (kiến trúc, luồng theo thời gian, cây quyết định retrain): [notebooks/FLOW.md](notebooks/FLOW.md).
 
 ---
 
@@ -125,9 +100,9 @@ flowchart LR
 | Quản lý mô hình | **MLflow Model Registry** | Quản lý phiên bản, thông tin và trạng thái mô hình; hỗ trợ đánh giá, đăng ký và đưa mô hình vào triển khai |
 | Phục vụ mô hình | **FastAPI** | REST API cho phép ứng dụng bên ngoài gửi dữ liệu lưu lượng mạng và nhận kết quả phát hiện tấn công |
 | Đóng gói | **Docker** | Đóng gói ứng dụng, mô hình và thư viện phụ thuộc thành container, đảm bảo nhất quán và dễ tái triển khai |
-| Giám sát dữ liệu | **Evidently** | Giám sát thay đổi phân phối đặc trưng đầu vào và kết quả dự đoán, phát hiện Data Drift, tạo báo cáo |
+| Giám sát dữ liệu | **Evidently** | Giám sát thay đổi phân phối đặc trưng đầu vào và điểm dự đoán theo từng lô (ngưỡng từng cột hiệu chỉnh trên dữ liệu không drift), tạo báo cáo |
 | Điều phối | **Apache Airflow** | Điều phối các pipeline xử lý dữ liệu, huấn luyện, đánh giá và tái huấn luyện theo lịch hoặc theo điều kiện giám sát |
-| Giám sát vận hành | **Prometheus + Grafana** | Thu thập và trực quan hóa chỉ số vận hành: độ trễ dự đoán, số lượng yêu cầu, thông lượng, tỷ lệ lỗi |
+| Giám sát vận hành | **Prometheus + Pushgateway + Grafana** | Thu thập và trực quan hóa chỉ số vận hành (độ trễ, số yêu cầu, phiên bản mô hình) và chỉ số giám sát (drift, recall theo lớp, điều kiện retrain); cảnh báo |
 | Quản lý mã nguồn | Git, GitHub | Quản lý phiên bản mã nguồn và cộng tác |
 
 ---
@@ -221,7 +196,7 @@ flowchart LR
     C --> D[4. Model Registry]
     D --> E[5. Model Deployment]
     E --> F[6. Model Monitoring]
-    F -->|Drift / suy giảm hiệu năng| G[7. Model Retraining]
+    F -->|suy giảm hiệu năng| G[7. Model Retraining]
     G --> B
 ```
 
@@ -233,7 +208,7 @@ flowchart LR
 | 4 | **Quản lý mô hình** (Model Registry) | Đăng ký, quản lý phiên bản và theo dõi trạng thái mô hình được chọn | MLflow Model Registry |
 | 5 | **Triển khai mô hình** (Model Deployment) | Đóng gói bằng Docker và cung cấp REST API | Docker, FastAPI |
 | 6 | **Giám sát mô hình** (Model Monitoring) | Theo dõi phân phối đầu vào, phân phối dự đoán, Data Drift, độ trễ suy luận và hiệu năng vận hành | Evidently, Prometheus, Grafana |
-| 7 | **Tái huấn luyện** (Model Retraining) | Kích hoạt khi thỏa điều kiện Drift hoặc suy giảm hiệu năng; mô hình mới được đánh giá trước khi đăng ký và thay thế mô hình hiện tại | Apache Airflow, MLflow |
+| 7 | **Tái huấn luyện** (Model Retraining) | Kích hoạt khi hiệu năng suy giảm trên nhãn thật (Drift chỉ cảnh báo); mô hình mới được so sánh Champion–Challenger trước khi thay thế mô hình hiện tại | Apache Airflow, MLflow |
 
 ---
 
@@ -250,12 +225,13 @@ flowchart LR
 
 ### 8.2. Vòng lặp tái huấn luyện
 
-1. Evidently phát hiện Drift hoặc hiệu năng giảm dưới ngưỡng.
-2. Airflow kích hoạt pipeline tái huấn luyện với dữ liệu mới.
-3. Mô hình mới được ghi nhận trên MLflow và **so sánh với mô hình đang chạy**.
-4. Chỉ khi mô hình mới tốt hơn, nó mới được đăng ký phiên bản mới và triển khai thay thế.
+1. Airflow (`ids_monitoring`, mỗi 2 phút) đọc log dự đoán và nhãn đến trễ của API, kiểm tra Data Drift bằng Evidently và tính Recall/FPR khi nhãn đến. Các chỉ số được đẩy lên Grafana.
+2. **Điều kiện kích hoạt:** Recall của một lớp tấn công < 0,5 (trên ≥ 30 mẫu có nhãn) hoặc Recall tổng thể giảm > 0,1 so với test. **Data Drift chỉ là cảnh báo**, không tự kích hoạt retrain.
+3. Airflow (`ids_retrain`) huấn luyện mô hình mới trên dữ liệu huấn luyện cộng toàn bộ dữ liệu đã có nhãn, rồi ghi nhận trên MLflow với alias `@challenger`.
+4. Challenger được **so sánh với mô hình đang chạy** (`@champion`) trên holdout, theo các tiêu chí FPR, Recall từng lớp, PR-AUC, Macro-F1 và độ trễ.
+5. Chỉ khi đạt mọi tiêu chí, challenger mới trở thành `@champion` (bản cũ chuyển thành `@previous` để rollback) và API nạp lại mô hình. Nếu không đạt, hệ thống giữ mô hình cũ và chờ thêm bằng chứng mới.
 
-Dự án sẽ thực hiện các thí nghiệm so sánh **định lượng** hiệu năng giữa mô hình ban đầu và mô hình sau tái huấn luyện trong các kịch bản dữ liệu thay đổi.
+Chi tiết: [notebooks/FLOW.md](notebooks/FLOW.md), [notebooks/AIRFLOW.md](notebooks/AIRFLOW.md). Kết quả thực nghiệm so sánh **định lượng** trước và sau tái huấn luyện nằm ở `reports/monitoring/`.
 
 ---
 
