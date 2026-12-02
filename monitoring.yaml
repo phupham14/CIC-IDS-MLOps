@@ -40,6 +40,18 @@ retrain:                          # điều kiện kích hoạt (Kịch bản 1,
   min_class_recall: 0.5           # kích hoạt khi recall của một lớp tấn công < ngưỡng
   max_recall_drop: 0.1            # hoặc recall tổng thể giảm hơn mức này so với mốc trên test.parquet
 
+retrain_sim:                      # vòng tái huấn luyện của Kịch bản 1 (src/monitoring/simulate.py)
+  scenario: s1_new_attacks
+  registry_name: cic-ids-binary-sim   # registry riêng, khởi đầu = bản sao champion thật; không đụng @champion của API
+  experiment: cic-ids-retrain-sim
+  model: xgb                          # tham số lấy từ run huấn luyện của champion, không tune lại
+  work_dir: data/interim/retrain_sim  # holdout theo ngày + báo cáo so sánh từng lần (lớn, không commit)
+  stream_val_frac: 0.1                # 10% cuối (theo thời gian) của mỗi (ngày, nhãn) đã có nhãn -> thêm vào val
+  min_batches_between: 5              # hai lần retrain cách nhau ít nhất từng ấy lô; sau mỗi lần quyết định
+                                      # số liệu cộng dồn đặt lại, nên cần >= retrain.min_support mẫu mới
+  # holdout so sánh: test.parquet + production_holdout của các ngày <= ngày retrain; lớp mục tiêu = lớp không có
+  # trong train; tiêu chí promote: models.yaml, mục promotion
+
 live:                             # giám sát trực tiếp từ log của API (src/monitoring/live.py, INTERFACE.md mục 3)
   predictions_dir: logs/predictions   # API ghi: date=YYYY-MM-DD/part-*.parquet
   labels_dir: logs/labels             # nhãn đến trễ (replay.py ghi): request_id, Label

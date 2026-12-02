@@ -103,7 +103,8 @@ Thành phần giám sát dùng log này **thay cho `production_sim.parquet`**. B
 | `ids_retrain_trigger` | Gauge (0/1) | Điều kiện retrain đang kích hoạt |
 | `ids_monitor_batch` | Gauge | Số thứ tự lô vừa giám sát |
 | `ids_monitor_labeled_batch` | Gauge | Số thứ tự lô có nhãn gần nhất (nhãn đến trễ) |
-| `ids_retrain_total` | Counter | Số lần đã retrain hoặc promote (chưa có, sẽ thêm cùng `simulate.py`) |
+| `ids_retrain_total` | Gauge | Số lần đã retrain (`simulate.py`, sau này DAG `ids_retrain`) |
+| `ids_promotion_total` | Gauge | Số lần challenger được promote thành champion |
 
 - [x] **Grafana (TV3 dựng, TV4 góp ý):**
   - Panel lưu lượng và latency.

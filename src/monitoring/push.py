@@ -17,6 +17,8 @@ GAUGES = {                                        # tên -> (mô tả, khóa tro
     "ids_score_drift": ("Khoảng cách phân phối score so với reference", "score_drift"),
     "ids_alert_rate": ("Tỉ lệ dự đoán Attack của lô", "alert_rate"),
     "ids_monitor_batch": ("Số thứ tự lô vừa giám sát", "batch"),
+    "ids_retrain_total": ("Số lần đã retrain (simulate.py)", "retrain_total"),
+    "ids_promotion_total": ("Số lần challenger được promote thành champion (simulate.py)", "promotion_total"),
 }
 LABELED = {                                       # chỉ cập nhật khi nhãn của một lô đến
     "ids_fpr": ("FPR của lô đã có nhãn gần nhất", "fpr"),
