@@ -141,6 +141,7 @@ def main():
     ap.add_argument("--labels-dir", default="logs/labels", help="Thư mục ghi nhãn thật đến trễ")
     ap.add_argument("--chunk-size", type=int, default=1000, help="Số dòng mỗi HTTP request tới /predict/batch")
     ap.add_argument("--max-batches", type=int, default=None, help="Giới hạn số lô phát lại khi chạy thử")
+    ap.add_argument("--start-batch", type=int, default=0, help="Bắt đầu từ lô này (phát tiếp sau một lần chạy trước)")
     ap.add_argument("--delay-batches", type=int, default=None, help="Số lô nhãn đến trễ (mặc định theo monitoring.yaml)")
     ap.add_argument("--sleep", type=float, default=0.0, help="Thời gian nghỉ (giây) giữa các lô")
     ap.add_argument("--flush-final-labels", action="store_true", help="Ghi nốt nhãn của lô cuối khi kết thúc")
@@ -152,7 +153,7 @@ def main():
     raw_features = [c for c in features if c not in WINDOW_FLAGS]
     delay = args.delay_batches if args.delay_batches is not None else int(cfg["labels"]["delay_batches"])
 
-    batches = S.scenario_batches(cfg, args.scenario, features)
+    batches = S.scenario_batches(cfg, args.scenario, features)[args.start_batch:]
     if args.max_batches is not None:
         batches = batches[: args.max_batches]
 

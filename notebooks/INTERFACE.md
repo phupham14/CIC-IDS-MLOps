@@ -126,7 +126,7 @@ Thành phần giám sát dùng log này **thay cho `production_sim.parquet`**. B
 | 2 | TV3 | API `/predict`, `/predict/batch`, `/model`, `/metrics`, `/reload` và ghi log theo mục 3 (**Đã xong**) | Model `@champion` (đã có) |
 | 2 | TV4 | `simulate.py`: vòng retrain offline trên `production_sim` | – (song song với TV3) |
 | 3 | TV4 | `drift.py` đọc thêm nguồn `logs/predictions` và push lên Pushgateway | Bước 1, 2 |
-| 4 | TV4 | DAG Airflow: giám sát định kỳ → retrain → so sánh → promote → `POST /reload` | Bước 1–3 |
+| 4 | TV4 | DAG Airflow: giám sát định kỳ → retrain → so sánh → promote → `POST /reload` (**Đã xong**, xem [AIRFLOW.md](AIRFLOW.md)) | Bước 1–3 |
 | 5 | Cả hai | Demo end-to-end: script `python -m src.api.replay` phát lại `production_sim` gửi tới API | Tất cả |
 
 ## Câu hỏi cần TV3 trả lời (Đã chốt)
